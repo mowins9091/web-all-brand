@@ -1,0 +1,62 @@
+/* Tema terang ala website pabrikan: latar putih-abu, teks gelap, judul sans tegas. */
+:root {
+  --bg: #f5f6f7;
+  --bg-2: #ffffff;
+  --ink: #15181c;
+  --ink-2: #434a53;
+  --muted: #7b838d;
+  --line: rgba(21, 24, 28, 0.1);
+  --brass: #1f5fbf;
+  --light: #1f5fbf;
+  --tint: rgba(31, 95, 191, 0.10);
+  --paper: #ffffff;
+  --paper-ink: #15181c;
+  --serif: 'Geist', system-ui, sans-serif;
+  color-scheme: light;
+}
+::selection { background: #1f5fbf; color: #fff; }
+.display { font-weight: 600; letter-spacing: -0.035em; line-height: 1.02; }
+.display em { font-style: normal; color: var(--muted); }
+.section-title, .halls__name, .podium__name, .journal__item h3, .strip h3, .price strong, .lead h3, .card-article h2, .prose h2, .faq h2, .detail__colorname, .wordmark { font-weight: 600; letter-spacing: -0.02em; }
+.podium__name span, .detail__colorname { font-style: normal; }
+
+.nav--solid { background: rgba(255, 255, 255, 0.86); }
+.nav nav a.active { background: rgba(21, 24, 28, 0.06); }
+.btn--solid { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn--solid:hover { background: #1f5fbf; border-color: #1f5fbf; color: #fff; }
+
+.hall, .hall[data-zone='newenergy'], .hall[data-zone='ice'] { --floor: #e9ecef; background: linear-gradient(180deg, #ffffff 0%, #f1f3f5 55%, #e6e9ec 100%); }
+.hall[data-zone='premium'] { --light: #15181c; --tint: rgba(21, 24, 28, 0.06); }
+.hall[data-zone='newenergy'] { --light: #0f8a7a; --tint: rgba(15, 138, 122, 0.10); }
+.hall[data-zone='ice'] { --light: #c2410c; --tint: rgba(194, 65, 12, 0.08); }
+.hall__light { background: radial-gradient(45% 40% at 50% 70%, var(--tint), transparent 70%); }
+.hall__head .display em { color: var(--light); }
+
+.brand-float__mark { background: #fff; border-color: var(--line); box-shadow: 0 10px 24px -12px rgba(21, 24, 28, 0.35); color: var(--ink); }
+.brand-float__halo { background: rgba(21, 24, 28, 0.18); }
+.brand-float.is-active .brand-float__mark { box-shadow: 0 0 0 3px var(--light), 0 14px 28px -14px rgba(21, 24, 28, 0.45); border-color: transparent; }
+
+.podium__spot { display: none; }
+.podium__disc { background: radial-gradient(closest-side, #ffffff, #dde1e5); box-shadow: 0 30px 50px -28px rgba(21, 24, 28, 0.45), inset 0 2px 0 #fff; }
+.podium__ring { opacity: 0.35; }
+.podium__arrow { background: #fff; box-shadow: 0 6px 16px -8px rgba(21, 24, 28, 0.4); }
+
+.footer { background: #15181c; color: #e7e9ec; --line: rgba(255, 255, 255, 0.12); --ink-2: #b7bdc4; --muted: #8a919a; --ink: #fff; }
+.detail__glow { opacity: 0.35; }
+.swatch { box-shadow: inset 0 -4px 8px rgba(0, 0, 0, 0.2), 0 4px 10px -4px rgba(0, 0, 0, 0.4), 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.colorlist__item { background: #fff; }
+.colorlist__item.is-on { background: #fff; border-color: var(--ink); }
+.interior__ph { background: linear-gradient(160deg, #e3e6ea, #cfd4d9); color: var(--muted); }
+.price { background: #fff; }
+.lead { background: #fff; border: 1px solid var(--line); }
+.lead .btn--solid { background: var(--ink); color: #fff; }
+.articles, .article { background: var(--bg); }
+.card-article__img { background: linear-gradient(135deg, #dfe3e7, #c6ccd2); }
+.prose a { color: #1f5fbf; }
+.prose blockquote { border-color: #1f5fbf; }
+.chip--bev { color: #0f8a7a; } .chip--phev { color: #4d7c0f; } .chip--hev { color: #a16207; } .chip--ice { color: #c2410c; }
+.hall { padding-top: 88px; }
+.hall__head .display { font-size: clamp(1.9rem, 3.4vw, 2.9rem); }
+.halls { margin-top: 22px; }
+.halls__name { font-size: clamp(1rem, 1.6vw, 1.3rem); }
+.brand-row { margin-top: 8px; }

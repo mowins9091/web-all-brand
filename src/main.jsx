@@ -12,6 +12,7 @@ import { ArticleList, ArticlePage } from './pages/Articles.jsx'
 import Admin from './admin/Admin.jsx'
 import './styles/base.css'
 import './styles/site.css'
+import './styles/light.css'
 import './styles/admin.css'
 
 function Site() {

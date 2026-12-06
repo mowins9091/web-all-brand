@@ -14,7 +14,7 @@ const allArticles = JSON.parse(read('src/data/artikel.json'))
 const articles = allArticles.map((a) => a.slug)
 const liveArticles = allArticles.filter((a) => ['siap', 'published'].includes(a.status) && new Date(a.jadwal_terbit) <= new Date()).map((a) => `artikel/${a.slug}`)
 
-const routes = ['showroom/premium', 'showroom/energi-baru', 'showroom/ice', 'artikel', 'admin',
+const routes = ['showroom/premium', 'showroom/energi-baru', 'showroom/ice', 'artikel',
   ...brands.map((b) => `brand/${b}`), ...cars.map((c) => `mobil/${c}`), ...articles.map((a) => `artikel/${a}`)]
 
 for (const r of routes) {
@@ -23,8 +23,16 @@ for (const r of routes) {
 }
 fs.writeFileSync(path.join(dist, '404.html'), html)
 
+// Admin = aplikasi terpisah di dist/admin/. Sub-halamannya diberi salinan HTML admin.
+const adminHtml = read(path.join(dist, 'admin', 'index.html'))
+const adminRoutes = ['mobil', 'brand', 'artikel', 'leads', 'sales', 'kontak', 'seo', 'agen']
+for (const r of adminRoutes) {
+  fs.mkdirSync(path.join(dist, 'admin', r), { recursive: true })
+  fs.writeFileSync(path.join(dist, 'admin', r, 'index.html'), adminHtml)
+}
+
 if (site) {
-  const pub = ['', ...routes.filter((r) => r !== 'admin' && !r.startsWith('artikel/')), ...liveArticles]
+  const pub = ['', ...routes.filter((r) => !r.startsWith('artikel/')), ...liveArticles]
   const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pub.map((r) => `  <url><loc>${site}/${r}</loc></url>`).join('\n')}\n</urlset>\n`
   fs.writeFileSync(path.join(dist, 'sitemap.xml'), xml)
   fs.writeFileSync(path.join(dist, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /admin\n\nSitemap: ${site}/sitemap.xml\n`)

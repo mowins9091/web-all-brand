@@ -9,21 +9,13 @@ import { Nav, Footer } from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
 import CarDetail from './pages/CarDetail.jsx'
 import { ArticleList, ArticlePage } from './pages/Articles.jsx'
-import Admin from './admin/Admin.jsx'
 import './styles/base.css'
 import './styles/site.css'
 import './styles/light.css'
 import './styles/stage.css'
-import './styles/admin.css'
 
 function Site() {
   const loc = useLocation()
-  if (loc.pathname.startsWith('/admin'))
-    return (
-      <Routes>
-        <Route path="/admin/*" element={<Admin />} />
-      </Routes>
-    )
   return (
     <>
       <Nav />

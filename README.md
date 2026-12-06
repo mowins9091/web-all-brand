@@ -19,7 +19,7 @@ Tanpa file `.env`, website berjalan dalam **mode demo**: semua data disimpan di 
 2. SQL Editor: jalankan `supabase/schema.sql`, lalu `supabase/seed.sql`.
 3. Authentication > Users: buat akun admin (email + kata sandi).
 4. Salin `.env.example` jadi `.env`, isi `VITE_SUPABASE_URL` dan `VITE_SUPABASE_ANON_KEY` (Project Settings > API).
-5. Upload logo dan foto ke Supabase Storage (bucket publik), lalu tempel URL-nya di Admin.
+5. Upload logo dan foto langsung dari Admin (tombol Unggah gambar). File masuk ke bucket Storage `media` yang dibuat oleh schema.sql.
 
 Keamanan sudah diatur lewat RLS: pengunjung hanya bisa membaca data publik dan mengirim leads; semua ubah/hapus butuh login admin.
 
@@ -31,7 +31,7 @@ Keamanan sudah diatur lewat RLS: pengunjung hanya bisa membaca data publik dan m
 | `/brand/:slug` | Beranda dengan brand tertentu langsung di podium |
 | `/mobil/:slug` | Detail: palet warna (mobil berubah warna), interior, spesifikasi, harga, form minta penawaran |
 | `/artikel` , `/artikel/:slug` | Artikel dengan daftar isi, FAQ, schema Article + FAQPage |
-| `/admin` | Ringkasan, Mobil, Brand, Artikel, Leads, Sales Consultant, SEO & Skor URL, Tim Agen AI |
+| `/admin` | **Aplikasi terpisah** (`admin/index.html` → `src/admin-main.jsx`, bundel sendiri, tidak ditautkan dari website). Ringkasan, Mobil (impor JSON), Brand (tampil/sembunyi), Artikel, Leads, Sales Consultant, Kontak & CTA, SEO & Skor URL, Tim Agen AI |
 
 ## Jadwal artikel
 

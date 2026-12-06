@@ -43,7 +43,7 @@ function Login({ onOk }) {
         <label>Kata sandi<input name="password" type="password" required autoComplete="current-password" /></label>
         {err && <p className="err">{err}</p>}
         <button className="btn btn--solid btn--block">Masuk</button>
-        <Link to="/" className="muted small">← Kembali ke website</Link>
+        <a href={import.meta.env.BASE_URL} className="muted small">← Kembali ke website</a>
       </motion.form>
     </div>
   )
@@ -469,7 +469,7 @@ export default function Admin() {
   return (
     <div className="admin">
       <aside className="admin__side">
-        <Link to="/" className="wordmark"><span>Paviliun</span></Link>
+        <a href={import.meta.env.BASE_URL} className="wordmark" title="Buka website"><span>Paviliun</span> <small className="muted">Admin</small></a>
         <nav>
           {NAV.map(([p, l]) => (
             <NavLink key={p} to={p ? `/admin/${p}` : '/admin'} end={p === ''}>

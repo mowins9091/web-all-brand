@@ -71,7 +71,6 @@ export function Footer() {
         <div>
           <h4>Baca</h4>
           <Link to="/artikel">Semua artikel</Link>
-          <Link to="/admin">Masuk admin</Link>
         </div>
       </div>
       <div className="cta-float"><CtaButton className="btn btn--lime btn--float" /></div>

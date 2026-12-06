@@ -1,0 +1,163 @@
+/* Beranda gaya "motion graphic": cincin logo 3D lalu panggung brand dengan judul raksasa. */
+:root { --heavy: 'Archivo Black', 'Geist', system-ui, sans-serif; }
+
+/* ---------- lobi: cincin logo ---------- */
+.lobby {
+  position: relative;
+  overflow: hidden;
+  padding: 96px var(--gutter) 48px;
+  background:
+    radial-gradient(60% 50% at 50% 62%, rgba(31, 95, 191, 0.10), transparent 70%),
+    linear-gradient(180deg, #ffffff 0%, #eef0f3 100%);
+}
+.lobby__head { position: relative; z-index: 2; text-align: center; display: grid; justify-items: center; gap: 6px; }
+.lobby__head .eyebrow { justify-content: center; margin-bottom: 4px; }
+.lobby__title {
+  margin: 0;
+  font: 400 clamp(3rem, 9vw, 7.5rem)/0.88 var(--heavy);
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.lobby__title span:last-child { -webkit-text-stroke: 2px var(--ink); color: transparent; }
+.seg-chips { display: inline-flex; gap: 2px; padding: 4px; margin-top: 18px; border-radius: 999px; background: rgba(21, 24, 28, 0.06); }
+.seg-chips button { position: relative; border: 0; background: none; padding: 8px 16px; border-radius: 999px; font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+.seg-chips button span:not(.seg-chips__pill) { position: relative; }
+.seg-chips button.is-on { color: #fff; }
+.seg-chips__pill { position: absolute; inset: 0; border-radius: 999px; background: var(--ink); z-index: -1; }
+.seg-chips button { isolation: isolate; }
+
+.ring { position: relative; margin-top: 8px; }
+.ring__stage {
+  position: relative;
+  height: clamp(260px, 34vw, 360px);
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.ring__stage:active { cursor: grabbing; }
+.ring__floor {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: min(92%, 980px);
+  aspect-ratio: 5 / 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid rgba(21, 24, 28, 0.08);
+  background: radial-gradient(closest-side, rgba(21, 24, 28, 0.07), transparent);
+}
+.ring__item { position: absolute; background: none; border: 0; padding: 0; }
+.ring__disc {
+  display: grid;
+  place-items: center;
+  width: clamp(96px, 11vw, 136px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 32% 26%, #ffffff, #e9ecef 70%);
+  box-shadow: 0 24px 40px -22px rgba(21, 24, 28, 0.55), inset 0 -6px 14px rgba(21, 24, 28, 0.06), 0 0 0 1px rgba(21, 24, 28, 0.06);
+  color: var(--ink);
+}
+.ring__disc svg, .ring__disc img { width: 54%; height: 54%; object-fit: contain; }
+.ring__caption { display: flex; justify-content: center; align-items: center; gap: clamp(14px, 4vw, 48px); margin-top: 6px; }
+.ring__name { display: grid; justify-items: center; gap: 6px; min-width: min(320px, 60vw); text-align: center; }
+.ring__name strong { font: 400 clamp(1.6rem, 3vw, 2.3rem)/1 var(--heavy); text-transform: uppercase; letter-spacing: -0.01em; }
+.ring__name small { color: var(--muted); }
+.ring__name .btn { margin-top: 8px; }
+.ring__arrow, .stage__arrow {
+  width: 48px;
+  height: 48px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 0;
+  background: #fff;
+  box-shadow: 0 8px 20px -10px rgba(21, 24, 28, 0.5);
+  transition: transform 0.2s, background 0.2s, color 0.2s;
+}
+.ring__arrow svg, .stage__arrow svg, .stage__back svg { width: 20px; fill: none; stroke: currentColor; stroke-width: 2; }
+.ring__arrow:hover, .stage__arrow:hover { background: var(--ink); color: #fff; }
+.ring__arrow:active, .stage__arrow:active { transform: scale(0.9); }
+
+/* ---------- panggung brand ---------- */
+.stage {
+  position: relative;
+  overflow: hidden;
+  min-height: min(100svh, 860px);
+  padding: 84px var(--gutter) 28px;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 12px;
+}
+.stage__band {
+  position: absolute;
+  top: -10%;
+  bottom: -10%;
+  left: 8%;
+  width: 18%;
+  transform: skewX(-22deg);
+  opacity: 0.95;
+}
+.stage__band--dark { left: 25%; width: 9%; opacity: 0.9; }
+.stage__top { position: relative; z-index: 3; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.stage__back { display: inline-flex; align-items: center; gap: 6px; border: 0; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); padding: 8px 14px 8px 10px; border-radius: 999px; font-weight: 500; font-size: 0.9rem; }
+.stage__brand { display: inline-flex; align-items: center; gap: 10px; padding: 4px 14px 4px 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(8px); font: 400 1.05rem/1 var(--heavy); text-transform: uppercase; }
+.stage__logo { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: #fff; box-shadow: 0 6px 14px -8px rgba(0, 0, 0, 0.4); }
+.stage__logo svg, .stage__logo img { width: 58%; height: 58%; object-fit: contain; }
+.stage__types { display: flex; gap: 2px; margin-left: auto; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, 0.75); backdrop-filter: blur(8px); overflow-x: auto; max-width: 100%; }
+.stage__types button { position: relative; isolation: isolate; border: 0; background: none; padding: 7px 14px; border-radius: 999px; font-size: 0.88rem; font-weight: 500; color: var(--ink-2); white-space: nowrap; }
+.stage__types button.is-on { color: #fff; }
+.stage__pill { position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--ink); }
+
+.stage__main { position: relative; z-index: 2; display: grid; place-items: center; min-height: clamp(260px, 42vw, 520px); }
+.stage__title {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  align-items: start;
+  justify-items: center;
+  padding-top: clamp(4px, 1.5vw, 24px);
+  margin: 0;
+  font: 400 clamp(5rem, 19vw, 17rem)/0.8 var(--heavy);
+  letter-spacing: -0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--ink);
+  pointer-events: none;
+  transform-origin: center;
+}
+.stage__car { position: relative; z-index: 2; width: min(74%, 860px); background: none; border: 0; padding: 0; margin-top: 14%; filter: drop-shadow(0 30px 24px rgba(0, 0, 0, 0.25)); }
+.stage__img { width: 100%; height: auto; }
+img.stage__img { aspect-ratio: 640 / 240; object-fit: contain; }
+.stage__arrow { position: absolute; top: 55%; z-index: 4; background: #e8492b; color: #fff; }
+.stage__arrow:hover { background: var(--ink); }
+.stage__arrow--l { left: 0; }
+.stage__arrow--r { right: 0; }
+.stage__empty { position: relative; z-index: 2; text-align: center; align-self: center; }
+
+.stage__specs { position: relative; z-index: 3; background: #fff; border-radius: 16px; padding: 16px 20px; box-shadow: 0 20px 40px -24px rgba(0, 0, 0, 0.35); display: grid; gap: 14px; }
+.stage__specs-head { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.stage__specs-head div { display: grid; gap: 2px; min-width: 0; }
+.stage__specs-head small { font: 500 0.72rem/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.stage__specs-head strong { font-weight: 600; }
+.stage__specs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); }
+.stage__specs li { display: flex; gap: 10px; align-items: center; padding: 6px 14px 6px 0; border-left: 1px solid var(--line); padding-left: 14px; }
+.stage__specs li:first-child { border-left: 0; padding-left: 0; }
+.stage__specs li svg { width: 20px; height: 20px; flex: none; fill: none; stroke: var(--ink-2); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.stage__specs li div { display: grid; min-width: 0; }
+.stage__specs li small { font-size: 0.72rem; color: var(--muted); }
+.stage__specs li b { font-size: 0.9rem; font-weight: 600; }
+
+@media (max-width: 700px) {
+  .stage { padding-top: 76px; min-height: auto; }
+  .stage__band { width: 30%; left: -4%; }
+  .stage__band--dark { left: 24%; width: 12%; }
+  .stage__types { margin-left: 0; width: 100%; }
+  .stage__car { width: 100%; margin-top: 22%; }
+  .stage__arrow { top: auto; bottom: -6px; width: 42px; height: 42px; }
+  .stage__specs li { border-left: 0; padding-left: 0; }
+  .ring__caption { gap: 10px; }
+}

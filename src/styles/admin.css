@@ -190,3 +190,17 @@
 .plat--instagram { background: #b5476b; }
 .plat--tiktok { background: #1b1a17; }
 .plat--facebook { background: #3b5b98; }
+
+/* Unggah gambar & JSON */
+.imgfield { display: flex; gap: 12px; align-items: flex-start; }
+.imgfield__thumb { width: 96px; height: 72px; flex: none; border-radius: 10px; border: 1px dashed var(--line); display: grid; place-items: center; overflow: hidden; background: repeating-conic-gradient(#f1f1f1 0 25%, #fff 0 50%) 0 0 / 14px 14px; }
+.imgfield__thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.imgfield__thumb i { font-size: 0.72rem; color: var(--muted); text-align: center; padding: 4px; font-style: normal; }
+.imgfield__ops { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; flex: 1; min-width: 0; }
+.imgfield__ops input { flex: 1 1 100%; }
+.imgfield__ops label.btn { cursor: pointer; }
+textarea.mono { font-family: var(--mono); font-size: 0.8rem; line-height: 1.45; }
+.json-ops { display: flex; gap: 8px; flex-wrap: wrap; margin: 10px 0; }
+.ok-msg { color: #3f7a57; font-weight: 600; }
+a.score { text-decoration: none; }
+.toggle input:checked + i { background: #6f9a22; }

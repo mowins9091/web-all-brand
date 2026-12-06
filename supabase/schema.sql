@@ -7,6 +7,7 @@ create table if not exists brands (
   name text not null,
   segment text not null check (segment in ('premium','newenergy','ice')),
   logo_url text, logo_key text, tagline text, accent text,
+  visible boolean default true,   -- false = disembunyikan dari website
   sort int default 99,
   created_at timestamptz default now(), updated_at timestamptz
 );
@@ -21,6 +22,7 @@ create table if not exists cars (
   colors jsonb default '[]',    -- [{name, hex, image_url}]
   interior jsonb default '[]',  -- [{title, desc, image_url, tone}]
   specs jsonb default '[]',     -- [{group, label, value}]
+  exterior jsonb default '[]',  -- [{title, image_url}]
   published boolean default true,
   sort int default 99,
   created_at timestamptz default now(), updated_at timestamptz
@@ -30,6 +32,18 @@ create table if not exists consultants (
   id text primary key default gen_random_uuid()::text,
   brand_id text references brands(id) on delete set null,
   name text not null, whatsapp text, area text,
+  created_at timestamptz default now(), updated_at timestamptz
+);
+
+-- Kontak person untuk menu Kontak dan tombol call to action (WhatsApp).
+create table if not exists contacts (
+  id text primary key default gen_random_uuid()::text,
+  name text not null, role text, photo_url text,
+  whatsapp text, phone text, email text,
+  brand_id text references brands(id) on delete set null,  -- kosong = untuk semua brand
+  in_menu boolean default true, in_cta boolean default false,
+  cta_label text, cta_message text,
+  active boolean default true, sort int default 99,
   created_at timestamptz default now(), updated_at timestamptz
 );
 
@@ -90,11 +104,15 @@ create table if not exists social_posts (
   created_at timestamptz default now(), updated_at timestamptz
 );
 
+-- Untuk database yang sudah dibuat dengan skema versi lama.
+alter table brands add column if not exists visible boolean default true;
+alter table cars add column if not exists exterior jsonb default '[]';
+
 -- ---------- Keamanan (RLS) ----------
 -- Pengunjung: boleh baca brand, mobil yang tampil, artikel yang sudah waktunya tayang; boleh kirim leads.
 -- Admin: pengguna yang login (buat akun admin di Authentication > Users) boleh semua.
 do $$ declare t text; begin
-  foreach t in array array['brands','cars','consultants','leads','articles','keywords','article_scores','agent_tasks','social_posts'] loop
+  foreach t in array array['brands','cars','consultants','contacts','leads','articles','keywords','article_scores','agent_tasks','social_posts'] loop
     execute format('alter table %I enable row level security', t);
     execute format('drop policy if exists admin_all on %I', t);
     execute format('create policy admin_all on %I for all to authenticated using (true) with check (true)', t);
@@ -105,6 +123,8 @@ drop policy if exists public_read on brands;
 create policy public_read on brands for select to anon using (true);
 drop policy if exists public_read on cars;
 create policy public_read on cars for select to anon using (published);
+drop policy if exists public_read on contacts;
+create policy public_read on contacts for select to anon using (active);
 drop policy if exists public_read on consultants;
 create policy public_read on consultants for select to anon using (true);
 -- Artikel tayang otomatis: hanya status siap/published DAN jam tayang sudah lewat. Tidak perlu cron.
@@ -112,3 +132,15 @@ drop policy if exists public_read on articles;
 create policy public_read on articles for select to anon using (status in ('siap','published') and publish_at <= now());
 drop policy if exists public_insert on leads;
 create policy public_insert on leads for insert to anon with check (status = 'baru');
+
+-- ---------- Storage gambar (logo, foto mobil, eksterior, interior, sampul artikel) ----------
+insert into storage.buckets (id, name, public) values ('media', 'media', true)
+on conflict (id) do update set public = true;
+drop policy if exists media_read on storage.objects;
+create policy media_read on storage.objects for select to anon, authenticated using (bucket_id = 'media');
+drop policy if exists media_write on storage.objects;
+create policy media_write on storage.objects for insert to authenticated with check (bucket_id = 'media');
+drop policy if exists media_update on storage.objects;
+create policy media_update on storage.objects for update to authenticated using (bucket_id = 'media');
+drop policy if exists media_delete on storage.objects;
+create policy media_delete on storage.objects for delete to authenticated using (bucket_id = 'media');

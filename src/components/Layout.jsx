@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { isDemo } from '../lib/db.js'
+import { ContactList, CtaButton } from './Contact.jsx'
 
 export function Page({ children, className = '' }) {
   return (
@@ -63,12 +64,17 @@ export function Footer() {
           <Link to="/showroom/energi-baru">Energi Baru</Link>
           <Link to="/showroom/ice">Garasi Bensin</Link>
         </div>
+        <div className="footer__contact">
+          <h4>Kontak</h4>
+          <ContactList />
+        </div>
         <div>
           <h4>Baca</h4>
           <Link to="/artikel">Semua artikel</Link>
           <Link to="/admin">Masuk admin</Link>
         </div>
       </div>
+      <div className="cta-float"><CtaButton className="btn btn--lime btn--float" /></div>
       <small>
         © {new Date().getFullYear()} Paviliun. Harga dan spesifikasi dapat berubah sewaktu-waktu, konfirmasi ke sales consultant.
         {isDemo && ' · Mode demo (data tersimpan di browser ini).'}

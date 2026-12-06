@@ -6,6 +6,7 @@ import { CarVisual } from '../components/Podium.jsx'
 import { LogoMark } from '../components/BrandLogo.jsx'
 import { useSeo, useTable, rupiah, rupiahFull } from '../lib/hooks.js'
 import { upsert } from '../lib/db.js'
+import { CtaButton } from '../components/Contact.jsx'
 
 const TABS = [
   ['warna', 'Eksterior'],
@@ -81,6 +82,10 @@ function LeadForm({ car, brand }) {
             <button className="btn btn--solid btn--block" disabled={state === 'sending'}>
               {state === 'sending' ? 'Mengirim…' : 'Hubungi saya'}
             </button>
+            <div className="lead__alt">
+              <span className="muted small">atau langsung</span>
+              <CtaButton brandId={brand.id} carName={`${brand.name} ${car.name}`} className="btn btn--lime btn--block" />
+            </div>
           </motion.form>
         )}
       </AnimatePresence>
@@ -191,6 +196,16 @@ export default function CarDetail() {
                     </button>
                   ))}
                   <p className="muted small">Warna di layar bisa sedikit beda dengan aslinya. Tanyakan unit display ke sales consultant.</p>
+                  {car.exterior?.some((x) => x.image_url) && (
+                    <div className="interior exterior">
+                      {car.exterior.filter((x) => x.image_url).map((x, k) => (
+                        <figure key={k}>
+                          <img src={x.image_url} alt={`${brand.name} ${car.name} ${x.title || ''}`} loading="lazy" />
+                          {x.title && <figcaption>{x.title}</figcaption>}
+                        </figure>
+                      ))}
+                    </div>
+                  )}
                 </div>
               )}
               {tab === 'interior' && (

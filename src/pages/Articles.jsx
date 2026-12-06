@@ -16,7 +16,7 @@ export function ArticleList() {
     title: 'Artikel Mobil: Harga, Perbandingan & Tips Beli | Paviliun',
     description: 'Ulasan, perbandingan, dan panduan membeli mobil listrik, PHEV, dan bensin di Indonesia. Ditulis untuk membantu kamu memilih sebelum ke dealer.',
   })
-  const brandSlugs = [...new Map(brands.map((b) => [b.logo_key || b.slug, b])).values()]
+  const brandSlugs = [...new Map(brands.filter((b) => b.visible !== false).map((b) => [b.logo_key || b.slug, b])).values()]
   return (
     <Page className="articles">
       <header className="articles__head">

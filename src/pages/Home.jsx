@@ -12,7 +12,9 @@ export default function Home() {
   const [params] = useSearchParams()
   const route = useParams()
   const navigate = useNavigate()
-  const { rows: brands } = useTable('brands')
+  const { rows: allBrands } = useTable('brands')
+  // Brand yang disembunyikan di Admin tidak muncul di beranda.
+  const brands = useMemo(() => allBrands.filter((b) => b.visible !== false), [allBrands])
   // Rute: /showroom/:segmen (premium | energi-baru | ice), /brand/:slug, atau ?zona=
   const SEG_ALIAS = { premium: 'premium', 'energi-baru': 'newenergy', newenergy: 'newenergy', ev: 'newenergy', ice: 'ice' }
   const routeBrand = route.brand && (brands.find((b) => b.slug === route.brand) || brands.find((b) => (b.logo_key || b.slug) === route.brand))

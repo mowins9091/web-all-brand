@@ -1,6 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useState } from 'react'
-import { upsert, remove } from '../lib/db.js'
+import { upsert, remove, uploadFile } from '../lib/db.js'
 import { useTable, slugify } from '../lib/hooks.js'
 
 const toLocal = (iso) => {
@@ -10,9 +10,47 @@ const toLocal = (iso) => {
 }
 const fromLocal = (v) => (v ? new Date(v + ':00+07:00').toISOString() : null)
 
+function ImageField({ value, onChange, folder }) {
+  const [busy, setBusy] = useState(false)
+  const [err, setErr] = useState('')
+  const pick = async (file) => {
+    if (!file) return
+    setBusy(true)
+    setErr('')
+    try {
+      onChange(await uploadFile(file, folder))
+    } catch (x) {
+      setErr(x.message)
+    }
+    setBusy(false)
+  }
+  return (
+    <span
+      className="imgfield"
+      onDragOver={(e) => e.preventDefault()}
+      onDrop={(e) => { e.preventDefault(); pick(e.dataTransfer.files?.[0]) }}
+    >
+      <span className="imgfield__thumb">{value ? <img src={value} alt="" /> : <i>Belum ada gambar</i>}</span>
+      <span className="imgfield__ops">
+        <label className="btn btn--ghost btn--sm">
+          {busy ? 'Mengunggah…' : value ? 'Ganti gambar' : 'Unggah gambar'}
+          <input type="file" accept="image/*" hidden onChange={(e) => pick(e.target.files?.[0])} />
+        </label>
+        {value && <button type="button" className="btn btn--ghost btn--sm btn--danger" onClick={() => onChange(null)}>Hapus</button>}
+        <input value={value?.startsWith('data:') ? '(gambar tersimpan di browser)' : value || ''} readOnly={value?.startsWith('data:')} onChange={(e) => onChange(e.target.value || null)} placeholder="atau tempel URL gambar" />
+        {err && <small className="err">{err}</small>}
+      </span>
+    </span>
+  )
+}
+
 function Field({ f, value, onChange, row }) {
   const v = value ?? ''
   switch (f.type) {
+    case 'image':
+      return <ImageField value={value} onChange={onChange} folder={f.folder} />
+    case 'json':
+      return <JsonField value={value} onChange={onChange} rows={f.rows} />
     case 'textarea':
       return <textarea rows={f.rows || 4} value={v} onChange={(e) => onChange(e.target.value)} />
     case 'number':
@@ -72,6 +110,30 @@ function Field({ f, value, onChange, row }) {
     default:
       return <input value={v} onChange={(e) => onChange(e.target.value)} placeholder={f.placeholder} />
   }
+}
+
+function JsonField({ value, onChange, rows = 8 }) {
+  const [txt, setTxt] = useState(() => JSON.stringify(value ?? [], null, 2))
+  const [err, setErr] = useState('')
+  return (
+    <>
+      <textarea
+        className="mono"
+        rows={rows}
+        value={txt}
+        onChange={(e) => {
+          setTxt(e.target.value)
+          try {
+            onChange(JSON.parse(e.target.value))
+            setErr('')
+          } catch {
+            setErr('JSON belum valid')
+          }
+        }}
+      />
+      {err && <small className="err">{err}</small>}
+    </>
+  )
 }
 
 export function Editor({ title, fields, row, onClose, onSave, extra }) {
@@ -151,7 +213,7 @@ export default function Crud({ table, title, singular, columns, fields, defaults
                   {columns.map((c) => <td key={c.label}>{c.render ? c.render(r) : r[c.key]}</td>)}
                   <td className="row-actions">
                     {actions?.(r)}
-                    <button className="btn btn--ghost btn--sm" onClick={() => setEdit(structuredClone(r))}>Ubah</button>
+                    <button className="btn btn--ghost btn--sm" onClick={() => setEdit({ ...structuredClone(defaults), ...structuredClone(r) })}>Ubah</button>
                     <button className="btn btn--ghost btn--sm btn--danger" onClick={() => setConfirm(r)}>Hapus</button>
                   </td>
                 </motion.tr>

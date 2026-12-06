@@ -145,6 +145,11 @@ export const consultants = [
   { id: 's-3', brand_id: 'b-xpeng', name: 'Maya Lestari', whatsapp: '6281200000003', area: 'Jakarta Pusat' },
 ]
 
+// Kontak person untuk menu Kontak dan tombol call to action. Nomor contoh, ganti lewat Admin > Kontak.
+export const contacts = [
+  { id: 'k-1', name: 'Tim Paviliun', role: 'Layanan pelanggan', whatsapp: '6281200000000', phone: '021-0000000', email: 'halo@contoh.id', cta_label: 'Tanya via WhatsApp', in_menu: true, in_cta: true, active: true, sort: 1 },
+]
+
 
 // Artikel dari tim konten (/mnt/project-files/konten/artikel.json).
 // Status: draft = belum boleh tayang, siap = tayang otomatis saat jadwalnya tiba, published = sudah tayang.

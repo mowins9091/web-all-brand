@@ -9,13 +9,17 @@ const key = import.meta.env.VITE_SUPABASE_ANON_KEY
 export const supabase = url && key ? createClient(url, key) : null
 export const isDemo = !supabase
 
-const TABLES = ['brands', 'cars', 'articles', 'leads', 'consultants', 'keywords', 'article_scores', 'agent_tasks', 'social_posts']
-const LS = 'paviliun-demo-v1'
+const TABLES = ['brands', 'cars', 'articles', 'leads', 'consultants', 'keywords', 'article_scores', 'agent_tasks', 'social_posts', 'contacts']
+const LS = 'paviliun-demo-v2'
 
 function loadLocal() {
   try {
     const raw = localStorage.getItem(LS)
-    if (raw) return JSON.parse(raw)
+    if (raw) {
+      const d = JSON.parse(raw)
+      TABLES.forEach((t) => (d[t] ||= structuredClone(seed[t] || [])))
+      return d
+    }
   } catch {}
   const fresh = {}
   TABLES.forEach((t) => (fresh[t] = structuredClone(seed[t] || [])))
@@ -110,4 +114,40 @@ export async function signOut() {
   if (supabase) await supabase.auth.signOut()
   try { sessionStorage.removeItem('paviliun-admin') } catch {}
   demoSession = false
+}
+
+// Unggah gambar. Supabase: masuk ke bucket Storage "media" (publik) lalu kembalikan URL-nya.
+// Mode demo: gambar diperkecil lalu disimpan sebagai data URL di browser.
+const shrink = (file, max = 1600) =>
+  new Promise((res, rej) => {
+    if (file.type === 'image/svg+xml') {
+      const r = new FileReader()
+      r.onload = () => res(r.result)
+      r.onerror = rej
+      return r.readAsDataURL(file)
+    }
+    const img = new Image()
+    img.onload = () => {
+      const k = Math.min(1, max / Math.max(img.width, img.height))
+      const c = document.createElement('canvas')
+      c.width = Math.round(img.width * k)
+      c.height = Math.round(img.height * k)
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height)
+      res(c.toDataURL('image/webp', 0.82))
+      URL.revokeObjectURL(img.src)
+    }
+    img.onerror = rej
+    img.src = URL.createObjectURL(file)
+  })
+
+export async function uploadFile(file, folder = 'umum') {
+  if (!file) return null
+  if (supabase) {
+    const ext = (file.name.split('.').pop() || 'bin').toLowerCase()
+    const path = `${folder}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`
+    const { error } = await supabase.storage.from('media').upload(path, file, { upsert: false, contentType: file.type })
+    if (error) throw error
+    return supabase.storage.from('media').getPublicUrl(path).data.publicUrl
+  }
+  return shrink(file)
 }

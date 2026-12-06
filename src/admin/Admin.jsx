@@ -3,6 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Crud from './Crud.jsx'
 import Agents from './Agents.jsx'
+import JsonImport from './JsonImport.jsx'
 import { SEGMENTS } from '../data/seed.js'
 import { isDemo, isSignedIn, signIn, signOut, resetDemo, upsert, isLive } from '../lib/db.js'
 import { useTable, rupiah, fmtDate, seoScore, nextSlots } from '../lib/hooks.js'
@@ -116,18 +117,28 @@ function Brands() {
       table="brands"
       title="Brand"
       singular="Brand"
-      defaults={{ segment: 'premium', sort: 99 }}
+      defaults={{ segment: 'premium', sort: 99, visible: true }}
       columns={[
         { label: 'Logo', render: (r) => <span className="mini-logo"><LogoMark brand={r} /></span> },
         { label: 'Nama', key: 'name' },
         { label: 'Showroom', render: (r) => SEGMENTS.find((s) => s.key === r.segment)?.name },
         { label: 'Urutan', key: 'sort' },
+        {
+          label: 'Tampil di website',
+          render: (r) => (
+            <span className="toggle" title={r.visible !== false ? 'Klik untuk sembunyikan' : 'Klik untuk tampilkan'}>
+              <input type="checkbox" checked={r.visible !== false} onChange={(e) => upsert('brands', { ...r, visible: e.target.checked, updated_at: new Date().toISOString() })} aria-label={`Tampilkan ${r.name}`} />
+              <i />
+            </span>
+          ),
+        },
       ]}
       fields={[
         { key: 'name', label: 'Nama brand' },
         { key: 'slug', label: 'Slug URL', slugFrom: 'name' },
         { key: 'segment', label: 'Showroom', type: 'select', options: SEGMENTS.map((s) => ({ value: s.key, label: s.name })) },
-        { key: 'logo_url', label: 'URL logo (SVG/PNG transparan)', hint: 'dari Google Drive / Supabase Storage' },
+        { key: 'logo_url', label: 'Logo', type: 'image', folder: 'logo', hint: 'SVG atau PNG transparan. Kosongkan untuk memakai emblem bawaan.' },
+        { key: 'visible', label: 'Tampil di website', type: 'checkbox' },
         { key: 'tagline', label: 'Tagline' },
         { key: 'accent', label: 'Warna aksen', type: 'color' },
         { key: 'sort', label: 'Urutan', type: 'number' },
@@ -139,13 +150,15 @@ function Brands() {
 
 function Cars() {
   const { rows: brands } = useTable('brands')
+  const { rows: cars } = useTable('cars')
   const B = Object.fromEntries(brands.map((b) => [b.id, b]))
   return (
     <Crud
       table="cars"
       title="Mobil"
       singular="Mobil"
-      defaults={{ body_type: 'suv', powertrain: 'BEV', published: true, colors: [], interior: [], specs: [], sort: 99 }}
+      defaults={{ body_type: 'suv', powertrain: 'BEV', published: true, colors: [], interior: [], exterior: [], specs: [], sort: 99 }}
+      toolbar={<JsonImport cars={cars} brands={brands} />}
       columns={[
         { label: 'Model', render: (r) => <><b>{B[r.brand_id]?.name}</b> {r.name}</> },
         { label: 'Tipe', render: (r) => <span className={`chip chip--${r.powertrain?.toLowerCase()}`}>{r.powertrain}</span> },
@@ -164,8 +177,9 @@ function Cars() {
         { key: 'tagline', label: 'Kalimat singkat', type: 'textarea', rows: 2 },
         { key: 'published', label: 'Tampil di website', type: 'checkbox' },
         { key: 'sort', label: 'Urutan di podium', type: 'number' },
-        { key: 'colors', label: 'Palet warna', type: 'list', itemLabel: 'warna', fields: [{ key: 'name', label: 'Nama warna' }, { key: 'hex', label: 'Warna', type: 'color' }, { key: 'image_url', label: 'Foto mobil warna ini (URL)', wide: true }] },
-        { key: 'interior', label: 'Interior', type: 'list', itemLabel: 'foto interior', fields: [{ key: 'title', label: 'Judul' }, { key: 'image_url', label: 'Foto (URL)' }, { key: 'desc', label: 'Keterangan', type: 'textarea', rows: 2, wide: true }] },
+        { key: 'colors', label: 'Palet warna', type: 'list', itemLabel: 'warna', fields: [{ key: 'name', label: 'Nama warna' }, { key: 'hex', label: 'Warna', type: 'color' }, { key: 'image_url', label: 'Foto mobil warna ini (PNG transparan, tampak samping)', type: 'image', folder: 'mobil', wide: true }] },
+        { key: 'interior', label: 'Interior', type: 'list', itemLabel: 'foto interior', fields: [{ key: 'title', label: 'Judul' }, { key: 'image_url', label: 'Foto', type: 'image', folder: 'interior', wide: true }, { key: 'desc', label: 'Keterangan', type: 'textarea', rows: 2, wide: true }] },
+        { key: 'exterior', label: 'Galeri eksterior', type: 'list', itemLabel: 'foto eksterior', fields: [{ key: 'title', label: 'Judul (mis. tampak depan)' }, { key: 'image_url', label: 'Foto', type: 'image', folder: 'eksterior', wide: true }] },
         { key: 'specs', label: 'Spesifikasi', type: 'list', itemLabel: 'spesifikasi', fields: [{ key: 'group', label: 'Grup' }, { key: 'label', label: 'Nama' }, { key: 'value', label: 'Nilai' }] },
       ]}
       order="sort"
@@ -175,6 +189,9 @@ function Cars() {
 
 function Articles() {
   const { rows } = useTable('articles', { order: 'publish_at' })
+  const { rows: gsc } = useTable('article_scores', { order: 'checked_at', ascending: false })
+  const { rows: leads } = useTable('leads', { order: 'created_at' })
+  const urlScore = (a) => scoreArticle(a, gsc.find((g) => g.article_id === a.id), rows, leads).total
   const fill = async () => {
     const drafts = rows.filter((a) => a.status === 'draft' && new Date(a.publish_at || 0) < new Date())
     const slots = nextSlots(rows.filter((a) => !drafts.includes(a)).map((a) => a.publish_at), drafts.length)
@@ -194,6 +211,7 @@ function Articles() {
         { label: 'Status', render: (r) => <span className={`chip chip--${r.status === 'draft' ? 'warn' : 'ok'}`}>{isLive(r) ? 'tayang' : r.status}</span> },
         { label: 'Jadwal', render: (r) => fmtDate(r.publish_at) },
         { label: 'Cek SEO', render: (r) => { const s = seoScore(r).score; return <span className={'score ' + (s >= 70 ? 'ok' : s >= 50 ? 'mid' : 'low')}>{s}</span> } },
+        { label: 'Skor URL', render: (r) => { const s = urlScore(r); return <Link to="/admin/seo" className={'score ' + (s >= 60 ? 'ok' : s >= 40 ? 'mid' : 'low')} title="Rincian di menu SEO & Skor">{s}</Link> } },
       ]}
       fields={[
         { key: 'title', label: 'Judul (H1)' },
@@ -207,7 +225,7 @@ function Articles() {
         { key: 'keywords', label: 'Kata kunci (pertama = utama)', type: 'tags' },
         { key: 'meta_title', label: 'Meta title', hint: '30–60 karakter' },
         { key: 'meta_description', label: 'Meta description', type: 'textarea', rows: 2, hint: '120–160 karakter' },
-        { key: 'cover_url', label: 'Gambar sampul (URL)' },
+        { key: 'cover_url', label: 'Gambar sampul', type: 'image', folder: 'artikel' },
         { key: 'content', label: 'Isi (Markdown)', type: 'textarea', rows: 18 },
         { key: 'faq', label: 'FAQ (untuk schema & AEO)', type: 'list', itemLabel: 'pertanyaan', fields: [{ key: 'q', label: 'Pertanyaan', wide: true }, { key: 'a', label: 'Jawaban', type: 'textarea', rows: 2, wide: true }] },
       ]}
@@ -277,6 +295,44 @@ function Consultants() {
         { key: 'brand_id', label: 'Brand', type: 'select', options: brands.map((b) => ({ value: b.id, label: `${b.name} (${SEGMENTS.find((s) => s.key === b.segment)?.short})` })) },
         { key: 'area', label: 'Area / dealer' },
         { key: 'whatsapp', label: 'WhatsApp (format 62…)' },
+      ]}
+    />
+  )
+}
+
+function Contacts() {
+  const { rows: brands } = useTable('brands')
+  const B = Object.fromEntries(brands.map((b) => [b.id, b]))
+  const yes = (v) => (v ? 'Ya' : '—')
+  return (
+    <Crud
+      table="contacts"
+      title="Kontak"
+      singular="Kontak"
+      order="sort"
+      defaults={{ active: true, in_menu: true, in_cta: false, cta_label: 'Tanya via WhatsApp', sort: 99 }}
+      columns={[
+        { label: 'Nama', render: (r) => <><b>{r.name}</b><br /><small className="muted">{r.role}</small></> },
+        { label: 'WhatsApp', key: 'whatsapp' },
+        { label: 'Brand', render: (r) => B[r.brand_id]?.name || <span className="muted">semua</span> },
+        { label: 'Menu Kontak', render: (r) => yes(r.in_menu) },
+        { label: 'Tombol CTA', render: (r) => (r.in_cta ? r.cta_label || 'Ya' : '—') },
+        { label: 'Aktif', render: (r) => yes(r.active !== false) },
+      ]}
+      fields={[
+        { key: 'name', label: 'Nama' },
+        { key: 'role', label: 'Jabatan / keterangan', hint: 'mis. Sales BYD Jakarta' },
+        { key: 'photo_url', label: 'Foto (opsional)', type: 'image', folder: 'kontak' },
+        { key: 'whatsapp', label: 'WhatsApp (format 62…)' },
+        { key: 'phone', label: 'Telepon' },
+        { key: 'email', label: 'Email' },
+        { key: 'brand_id', label: 'Khusus brand', hint: 'kosongkan bila untuk semua brand', type: 'select', options: brands.map((b) => ({ value: b.id, label: `${b.name} (${SEGMENTS.find((s) => s.key === b.segment)?.short})` })) },
+        { key: 'in_menu', label: 'Tampil di menu Kontak', type: 'checkbox' },
+        { key: 'in_cta', label: 'Dipakai tombol call to action', type: 'checkbox' },
+        { key: 'cta_label', label: 'Teks tombol CTA', hidden: (d) => !d.in_cta },
+        { key: 'cta_message', label: 'Pesan WhatsApp awal', type: 'textarea', rows: 2, hint: '{mobil} diganti nama mobil', hidden: (d) => !d.in_cta },
+        { key: 'active', label: 'Aktif', type: 'checkbox' },
+        { key: 'sort', label: 'Urutan', type: 'number' },
       ]}
     />
   )
@@ -392,6 +448,7 @@ const NAV = [
   ['artikel', 'Artikel'],
   ['leads', 'Leads'],
   ['sales', 'Sales Consultant'],
+  ['kontak', 'Kontak & CTA'],
   ['seo', 'SEO & Skor'],
   ['agen', 'Tim Agen AI'],
 ]
@@ -436,6 +493,7 @@ export default function Admin() {
             <Route path="artikel" element={<Articles />} />
             <Route path="leads" element={<Leads />} />
             <Route path="sales" element={<Consultants />} />
+            <Route path="kontak" element={<Contacts />} />
             <Route path="seo" element={<Seo />} />
             <Route path="agen" element={<Agents />} />
           </Routes>

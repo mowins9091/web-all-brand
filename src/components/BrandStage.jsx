@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import { CarVisual } from './Podium.jsx'
 import { LogoMark } from './BrandLogo.jsx'
 import { rupiah } from '../lib/hooks.js'
+import { CtaButton } from './Contact.jsx'
 
 // Panggung brand: nama model raksasa di belakang mobil, pita diagonal dan latar ikut warna mobil,
 // mobil masuk meluncur dari samping, panah ganti model, strip spesifikasi di bawah.
@@ -134,7 +135,10 @@ export default function BrandStage({ brand, cars, onBack }) {
               <small>{car.powertrain} · mulai {rupiah(car.price_from)}</small>
               <strong>{car.tagline}</strong>
             </div>
-            <button className="btn btn--solid btn--sm" onClick={() => nav(`/mobil/${car.slug}`)}>Lihat warna & detail</button>
+            <span className="stage__cta">
+              <CtaButton brandId={car.brand_id} carName={`${brand.name} ${car.name}`} className="btn btn--lime btn--sm" />
+              <button className="btn btn--solid btn--sm" onClick={() => nav(`/mobil/${car.slug}`)}>Lihat warna & detail</button>
+            </span>
           </div>
           <ul>
             {specs.map((s) => (

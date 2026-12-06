@@ -10,12 +10,60 @@ import { slugify } from '../lib/hooks.js'
 //  2. Peta slug → spesifikasi: { "byd-seal": [{ "group": "Performa", "label": "Tenaga", "value": "308 hp" }] }
 const FIELDS = ['name', 'body_type', 'powertrain', 'price_from', 'price_note', 'tagline', 'colors', 'interior', 'exterior', 'specs', 'published', 'sort']
 
-const example = (cars, brands) => {
+// Ekspor memakai format yang sama dengan impor, jadi file hasil ekspor bisa diedit lalu diimpor lagi.
+export const exportCars = (cars, brands, full = true) => {
   const B = Object.fromEntries(brands.map((b) => [b.id, b.slug]))
   return JSON.stringify(
-    cars.map((c) => ({ slug: c.slug, brand: B[c.brand_id], name: c.name, price_from: c.price_from, specs: c.specs })),
+    cars.map((c) =>
+      full
+        ? { slug: c.slug, brand: B[c.brand_id], ...Object.fromEntries(FIELDS.map((k) => [k, c[k] ?? (['colors', 'interior', 'exterior', 'specs'].includes(k) ? [] : null)])) }
+        : { slug: c.slug, brand: B[c.brand_id], name: c.name, price_from: c.price_from, specs: c.specs }
+    ),
     null,
     2
+  )
+}
+
+export function downloadJson(text, name) {
+  const blob = new Blob([text], { type: 'application/json' })
+  const a = document.createElement('a')
+  a.href = URL.createObjectURL(blob)
+  a.download = name
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000)
+}
+
+export function JsonExport({ cars, brands }) {
+  const [open, setOpen] = useState(false)
+  const [brand, setBrand] = useState('')
+  const [full, setFull] = useState(true)
+  const pick = brand ? cars.filter((c) => c.brand_id === brand) : cars
+  const go = () => {
+    const tag = brand ? brands.find((b) => b.id === brand)?.slug : 'semua'
+    downloadJson(exportCars(pick, brands, full), `mobil-${tag}-${new Date().toISOString().slice(0, 10)}.json`)
+    setOpen(false)
+  }
+  return (
+    <span className="export">
+      <button className="btn btn--ghost" onClick={() => setOpen((v) => !v)} aria-expanded={open}>Ekspor JSON</button>
+      <AnimatePresence>
+        {open && (
+          <motion.div className="export__pop" initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }}>
+            <label>Brand
+              <select value={brand} onChange={(e) => setBrand(e.target.value)}>
+                <option value="">Semua brand</option>
+                {brands.map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
+              </select>
+            </label>
+            <label className="export__opt"><input type="radio" checked={full} onChange={() => setFull(true)} /> Data lengkap (warna, foto, eksterior, spesifikasi)</label>
+            <label className="export__opt"><input type="radio" checked={!full} onChange={() => setFull(false)} /> Spesifikasi & harga saja</label>
+            <button className="btn btn--solid btn--sm" onClick={go} disabled={!pick.length}>Unduh {pick.length} model</button>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </span>
   )
 }
 
@@ -69,14 +117,7 @@ export default function JsonImport({ cars, brands }) {
     setBusy(false)
   }
 
-  const download = () => {
-    const blob = new Blob([example(cars, brands)], { type: 'application/json' })
-    const a = document.createElement('a')
-    a.href = URL.createObjectURL(blob)
-    a.download = 'spesifikasi-semua-model.json'
-    a.click()
-    URL.revokeObjectURL(a.href)
-  }
+  const download = () => downloadJson(exportCars(cars, brands, false), 'contoh-format-spesifikasi.json')
 
   return (
     <>

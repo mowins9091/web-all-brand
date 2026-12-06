@@ -3,7 +3,7 @@ import { useEffect, useMemo, useState } from 'react'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Crud from './Crud.jsx'
 import Agents from './Agents.jsx'
-import JsonImport from './JsonImport.jsx'
+import JsonImport, { JsonExport } from './JsonImport.jsx'
 import { SEGMENTS } from '../data/seed.js'
 import { isDemo, isSignedIn, signIn, signOut, resetDemo, upsert, isLive } from '../lib/db.js'
 import { useTable, rupiah, fmtDate, seoScore, nextSlots } from '../lib/hooks.js'
@@ -158,7 +158,7 @@ function Cars() {
       title="Mobil"
       singular="Mobil"
       defaults={{ body_type: 'suv', powertrain: 'BEV', published: true, colors: [], interior: [], exterior: [], specs: [], sort: 99 }}
-      toolbar={<JsonImport cars={cars} brands={brands} />}
+      toolbar={<><JsonExport cars={cars} brands={brands} /><JsonImport cars={cars} brands={brands} /></>}
       columns={[
         { label: 'Model', render: (r) => <><b>{B[r.brand_id]?.name}</b> {r.name}</> },
         { label: 'Tipe', render: (r) => <span className={`chip chip--${r.powertrain?.toLowerCase()}`}>{r.powertrain}</span> },

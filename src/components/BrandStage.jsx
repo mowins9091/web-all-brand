@@ -56,6 +56,9 @@ export default function BrandStage({ brand, cars, onBack }) {
   const band = sum > 560 || sum < 150 ? brand?.accent || '#1f5fbf' : hex
   const bg = mix(band, '#ffffff', 0.86)
   const specs = (car?.specs || []).slice(0, 5)
+  // Ukuran nama model menyesuaikan panjang nama: nama pendek (G6) tidak boleh raksasa sampai mengalahkan mobilnya.
+  const len = Math.max(4, car?.name?.length || 4)
+  const titleSize = `min(12.5rem, ${Math.min(16, Math.round(130 / len))}vw)`
 
   return (
     <motion.section className="stage" animate={{ backgroundColor: bg }} transition={{ duration: 0.8 }}>
@@ -81,12 +84,11 @@ export default function BrandStage({ brand, cars, onBack }) {
       </div>
 
       {car ? (
-        <div className="stage__main">
+        <div className="stage__main" style={{ '--t': titleSize }}>
           <AnimatePresence mode="popLayout" custom={dir} initial={false}>
             <motion.h2
               key={'t' + car.id}
               className="stage__title"
-              style={{ fontSize: `min(17rem, ${Math.min(19, Math.round(140 / Math.max(4, car.name.length)))}vw)` }}
               custom={dir}
               initial={{ opacity: 0, x: dir * 120 }}
               animate={{ opacity: 1, x: 0 }}
@@ -100,7 +102,7 @@ export default function BrandStage({ brand, cars, onBack }) {
           <AnimatePresence mode="popLayout" custom={dir} initial={false}>
             <motion.button
               key={'c' + car.id}
-              className="stage__car"
+              className={'stage__car' + (car.colors?.[0]?.image_url ? ' stage__car--photo' : '')}
               custom={dir}
               onClick={() => nav(`/mobil/${car.slug}`)}
               aria-label={`Lihat detail ${brand.name} ${car.name}`}

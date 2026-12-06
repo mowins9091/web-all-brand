@@ -112,7 +112,7 @@
 .stage__types button.is-on { color: #fff; }
 .stage__pill { position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: var(--ink); }
 
-.stage__main { position: relative; z-index: 2; display: grid; place-items: center; min-height: clamp(260px, 42vw, 520px); }
+.stage__main { position: relative; display: grid; place-items: center; min-height: clamp(260px, 42vw, 520px); }
 .stage__title {
   position: absolute;
   inset: 0;
@@ -121,7 +121,7 @@
   justify-items: center;
   padding-top: clamp(4px, 1.5vw, 24px);
   margin: 0;
-  font: 400 clamp(5rem, 19vw, 17rem)/0.8 var(--heavy);
+  font: 400 var(--t, 12rem)/0.8 var(--heavy);
   letter-spacing: -0.04em;
   text-transform: uppercase;
   white-space: nowrap;
@@ -129,9 +129,11 @@
   pointer-events: none;
   transform-origin: center;
 }
-.stage__car { position: relative; z-index: 2; width: min(74%, 860px); background: none; border: 0; padding: 0; margin-top: 14%; filter: drop-shadow(0 30px 24px rgba(0, 0, 0, 0.25)); }
+.stage__car { position: relative; z-index: 2; width: min(80%, 980px); background: none; border: 0; padding: 0; margin-top: calc(var(--t, 12rem) * 0.45); filter: drop-shadow(0 30px 24px rgba(0, 0, 0, 0.25)); }
 .stage__img { width: 100%; height: auto; }
-img.stage__img { aspect-ratio: 640 / 240; object-fit: contain; }
+/* Foto asli: tinggi dibatasi layar, lebar penuh, latar putih foto dibaurkan ke panggung. */
+.stage__car--photo { width: min(86%, 1080px); margin-top: calc(var(--t, 12rem) * 0.55); filter: drop-shadow(0 24px 22px rgba(0, 0, 0, 0.22)); }
+img.stage__img { display: block; width: 100%; height: auto; max-height: min(48vh, 500px); object-fit: contain; }
 .stage__arrow { position: absolute; top: 55%; z-index: 4; background: #e8492b; color: #fff; }
 .stage__arrow:hover { background: var(--ink); }
 .stage__arrow--l { left: 0; }
@@ -156,7 +158,7 @@ img.stage__img { aspect-ratio: 640 / 240; object-fit: contain; }
   .stage__band { width: 30%; left: -4%; }
   .stage__band--dark { left: 24%; width: 12%; }
   .stage__types { margin-left: 0; width: 100%; }
-  .stage__car { width: 100%; margin-top: 22%; }
+  .stage__car, .stage__car--photo { width: 100%; margin-top: calc(var(--t) * 0.5); }
   .stage__arrow { top: auto; bottom: -6px; width: 42px; height: 42px; }
   .stage__specs li { border-left: 0; padding-left: 0; }
   .ring__caption { gap: 10px; }
@@ -167,7 +169,7 @@ img.stage__img { aspect-ratio: 640 / 240; object-fit: contain; }
 .lobby__title span:last-child { color: var(--lime); -webkit-text-stroke: 2px var(--ink); }
 .eyebrow, .lobby__head .eyebrow { color: var(--lime-ink); }
 .ring__name strong { background: linear-gradient(transparent 62%, var(--lime) 62%, var(--lime) 92%, transparent 92%); padding: 0 6px; }
-.stage__title { text-shadow: 0.05em 0.05em 0 var(--lime); }
+.stage__title { text-shadow: 0.03em 0.03em 0 var(--lime); }
 .stage__brand span:last-child { box-shadow: inset 0 -0.35em 0 var(--lime); }
 .stage__specs-head small { color: var(--lime-ink); font-weight: 600; }
 .stage__specs li svg { stroke: var(--lime-ink); }

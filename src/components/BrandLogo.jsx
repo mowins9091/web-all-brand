@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion'
-import { OFFICIAL_LOGO_PATHS } from '../data/logos.js'
+import { lockedLogo, officialPath } from '../data/logos.js'
 
 // Emblem sementara untuk brand yang logonya belum diunggah. Bentuknya beda-beda supaya tidak terlihat seragam.
 function Emblem({ brand }) {
@@ -25,8 +25,11 @@ function Emblem({ brand }) {
 }
 
 export function LogoMark({ brand }) {
-  if (brand.logo_url) return <img src={brand.logo_url} alt={`Logo ${brand.name}`} loading="lazy" />
-  const p = OFFICIAL_LOGO_PATHS[brand.logo_key || brand.slug]
+  // Urutan: logo terkunci di kode → logo resmi SVG → logo unggahan admin → emblem sementara.
+  const locked = lockedLogo(brand)
+  if (locked) return <img src={locked.src} alt={`Logo ${brand.name}`} className={locked.wide ? 'logo-img logo-img--wide' : 'logo-img'} loading="lazy" draggable="false" />
+  const p = officialPath(brand)
+  if (!p && brand.logo_url) return <img src={brand.logo_url} alt={`Logo ${brand.name}`} loading="lazy" />
   if (p)
     return (
       <svg viewBox="0 0 24 24" role="img" aria-label={`Logo ${brand.name}`}>

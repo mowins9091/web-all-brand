@@ -236,3 +236,8 @@ body:has(.stage) .cta-float { display: none; }
 .stage__types { min-width: 0; scrollbar-width: none; scroll-behavior: smooth; }
 .stage__types::-webkit-scrollbar { display: none; }
 .stage__types.is-many { flex: 1 1 100%; margin-left: 0; mask-image: linear-gradient(90deg, #000 92%, transparent); }
+
+/* Logo resmi berbentuk lebar (logo + tulisan) diberi ruang lebih lebar di dalam lingkaran. */
+.ring__disc img.logo-img--wide, .brand-float__mark img.logo-img--wide { width: 70%; height: 46%; }
+.logo-img { user-select: none; }
+.stage__logo img.logo-img--wide, .promo__mark img.logo-img--wide { width: 76%; }

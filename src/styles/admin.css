@@ -220,3 +220,5 @@ a.score { text-decoration: none; }
 .sc-order__row.is-off { opacity: 0.5; }
 .sc-order__grip { color: var(--muted); letter-spacing: -2px; }
 .sc-order__name { flex: 1; }
+.mini-logo:has(img.logo-img) { background: #fff; }
+.mini-logo img.logo-img--wide { width: 76%; }

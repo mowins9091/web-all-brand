@@ -1,4 +1,4 @@
-import { AnimatePresence, motion } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { useMemo } from 'react'
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import { Page } from '../components/Layout.jsx'
@@ -15,7 +15,7 @@ export default function Home() {
   const route = useParams()
   const navigate = useNavigate()
   const { t, layout } = useContent()
-  const { rows: allBrands } = useTable('brands')
+  const { rows: allBrands, loading: brandsLoading } = useTable('brands')
   // Brand yang disembunyikan di Admin tidak muncul di beranda.
   const brands = useMemo(() => allBrands.filter((b) => b.visible !== false), [allBrands])
   // Rute: /showroom/:segmen (premium | energi-baru | ice), /brand/:slug, atau ?zona=
@@ -55,14 +55,17 @@ export default function Home() {
 
   return (
     <Page className={`home zone-${zone}`}>
-      <AnimatePresence mode="wait" initial={false}>
-        {routeBrand ? (
-          <motion.div key={'stage-' + key(routeBrand)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.35 }}>
+      {/* Tanpa AnimatePresence mode="wait": pergantian cincin ↔ panggung yang terjadi saat data masih dimuat
+          bisa membuat animasi keluar macet sehingga halaman tampak kosong. Sekarang hanya animasi masuk. */}
+      {route.brand && brandsLoading ? (
+        <div className="stage-wait" aria-busy="true" />
+      ) : routeBrand ? (
+          <motion.div key={'stage-' + key(routeBrand)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.35 }}>
             <BrandStage brand={routeBrand} cars={lineup} onBack={() => navigate('/')} t={t} />
             <Promos t={t} brands={brands} brand={routeBrand} />
           </motion.div>
         ) : (
-          <motion.section key="ring" className="lobby" initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.4 }}>
+          <motion.section key="ring" className="lobby" initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} transition={{ duration: 0.4 }}>
             <div className="lobby__head">
               <p className="eyebrow">{t('home.eyebrow')}</p>
               <h1 className="lobby__title">
@@ -80,7 +83,6 @@ export default function Home() {
             <LogoRing key={zone || 'all'} brands={ringBrands} onPick={(b) => navigate(`/brand/${b.slug}`)} ctaLabel={t('home.ring_cta')} />
           </motion.section>
         )}
-      </AnimatePresence>
 
       {layout.filter((x) => x.visible !== false && !(routeBrand && x.key === 'promo')).map(({ key: k }) => (
         <div key={k} className="home-block">

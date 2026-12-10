@@ -241,3 +241,4 @@ body:has(.stage) .cta-float { display: none; }
 .ring__disc img.logo-img--wide, .brand-float__mark img.logo-img--wide { width: 70%; height: 46%; }
 .logo-img { user-select: none; }
 .stage__logo img.logo-img--wide, .promo__mark img.logo-img--wide { width: 76%; }
+.stage-wait { min-height: min(86vh, 820px); }

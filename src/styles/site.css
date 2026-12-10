@@ -404,3 +404,4 @@ img.detail__img { aspect-ratio: 640 / 240; object-fit: contain; }
 .faq details[open] summary::after { transform: rotate(45deg); }
 .faq details p { margin: 10px 0 0; color: var(--ink-2); }
 .article .journal { padding-inline: 0; max-width: 1100px; margin: 40px auto 0; }
+.safe-error { min-height: 60vh; display: grid; place-content: center; gap: 12px; text-align: center; padding: 40px 16px; }

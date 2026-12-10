@@ -7,6 +7,7 @@ const Router = import.meta.env.VITE_PREVIEW_SINGLEFILE ? MemoryRouter : BrowserR
 import { MotionConfig } from 'framer-motion'
 import { Nav, Footer } from './components/Layout.jsx'
 import Home from './pages/Home.jsx'
+import SafeBoundary from './components/SafeBoundary.jsx'
 import CarDetail from './pages/CarDetail.jsx'
 import { ArticleList, ArticlePage } from './pages/Articles.jsx'
 import './styles/base.css'
@@ -20,6 +21,7 @@ function Site() {
     <>
       <Nav />
       {/* Transisi halaman: animasi masuk saja (exit + mode wait bisa macet bila ada AnimatePresence bersarang) */}
+      <SafeBoundary resetKey={loc.pathname}>
       <Routes location={loc} key={loc.pathname.split('/')[1] === 'mobil' || loc.pathname.split('/')[1] === 'artikel' ? loc.pathname : 'home'}>
           <Route path="/" element={<Home />} />
           <Route path="/showroom/:segment" element={<Home />} />
@@ -29,10 +31,20 @@ function Site() {
           <Route path="/artikel/:slug" element={<ArticlePage />} />
           <Route path="*" element={<Home />} />
         </Routes>
+      </SafeBoundary>
       <Footer />
     </>
   )
 }
+
+// Setelah deploy baru, tab lama bisa meminta file JS yang sudah dihapus. Muat ulang sekali agar dapat versi baru.
+window.addEventListener('vite:preloadError', () => {
+  try {
+    if (sessionStorage.getItem('paviliun-reloaded')) return
+    sessionStorage.setItem('paviliun-reloaded', '1')
+  } catch {}
+  location.reload()
+})
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>

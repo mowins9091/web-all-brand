@@ -56,6 +56,7 @@ export default function Home() {
         {routeBrand ? (
           <motion.div key={'stage-' + key(routeBrand)} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0, scale: 0.98 }} transition={{ duration: 0.35 }}>
             <BrandStage brand={routeBrand} cars={lineup} onBack={() => navigate('/')} t={t} />
+            <Promos t={t} brands={brands} brand={routeBrand} />
           </motion.div>
         ) : (
           <motion.section key="ring" className="lobby" initial={{ opacity: 0, scale: 1.02 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.4 }}>
@@ -78,7 +79,7 @@ export default function Home() {
         )}
       </AnimatePresence>
 
-      {layout.filter((x) => x.visible !== false).map(({ key: k }) => (
+      {layout.filter((x) => x.visible !== false && !(routeBrand && x.key === 'promo')).map(({ key: k }) => (
         <div key={k} className="home-block">
           {k === 'strip' && (
       <section className="strip">

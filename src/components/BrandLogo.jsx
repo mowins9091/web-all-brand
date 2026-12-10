@@ -12,10 +12,11 @@ function Emblem({ brand }) {
     geely: <circle cx="12" cy="12" r="10" />,
     jaecoo: <path d="M4 3h16l-2 18H6Z" />,
     daihatsu: <path d="M3 4h18v10a9 9 0 0 1-18 0Z" />,
+    chery: <ellipse cx="12" cy="12" rx="10.5" ry="8.5" />,
   }
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
-      <g fill="none" stroke="currentColor" strokeWidth="1.2">{shapes[brand.slug] || <circle cx="12" cy="12" r="10" />}</g>
+      <g fill="none" stroke="currentColor" strokeWidth="1.2">{shapes[brand.logo_key || brand.slug] || <circle cx="12" cy="12" r="10" />}</g>
       <text x="12" y="12" textAnchor="middle" dominantBaseline="central" fontSize={letters.length > 1 ? 7 : 9} fontFamily="Instrument Serif, serif" fill="currentColor" letterSpacing=".5">
         {letters}
       </text>

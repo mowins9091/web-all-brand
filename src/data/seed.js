@@ -1,4 +1,5 @@
 import imported from './artikel.json'
+import { toyota as toyotaLineup, chery as cheryLineup } from './lineup.js'
 // Data contoh untuk versi pertama.
 // PENTING: harga dan spesifikasi di bawah adalah perkiraan untuk demo tampilan.
 // Wajib dicek ulang ke pricelist resmi tiap dealer sebelum website tayang.
@@ -35,6 +36,8 @@ export const brands = [
   { id: 'b-toyota', slug: 'toyota', name: 'Toyota', logo_key: 'toyota', segment: 'ice', tagline: 'Andalan keluarga Indonesia', accent: '#d64545', sort: 1 },
   { id: 'b-honda', slug: 'honda', name: 'Honda', logo_key: 'honda', segment: 'ice', tagline: 'Gesit dan irit', accent: '#c94b4b', sort: 2 },
   { id: 'b-daihatsu', slug: 'daihatsu', name: 'Daihatsu', segment: 'ice', tagline: 'Sahabat keluarga', accent: '#5a7fa6', sort: 3 },
+  { id: 'b-chery', slug: 'chery', name: 'Chery', logo_key: 'chery', segment: 'newenergy', tagline: 'EV & Super Hybrid', accent: '#b01e2f', sort: 5 },
+  { id: 'b-chery-ice', slug: 'chery-bensin', name: 'Chery', logo_key: 'chery', segment: 'ice', tagline: 'Tiggo & C5 bensin', accent: '#b01e2f', sort: 5 },
   { id: 'b-hyundai', slug: 'hyundai', name: 'Hyundai', logo_key: 'hyundai', segment: 'ice', tagline: 'SUV dan MPV bensin', accent: '#4f7fb8', sort: 4 },
 ]
 
@@ -122,9 +125,6 @@ export const cars = [
   car('b-hyundai-ev', 'hyundai-ioniq-5', 'Ioniq 5', 'hatch', 'BEV', 750000000, 'Ikon desain piksel, dirakit di Cikarang.', [C.silver, C.white, C.teal, C.black], ev('Single motor', '217 hp', '350 Nm', '72,6 kWh', '± 480 km', '5 penumpang')),
   car('b-hyundai-ev', 'hyundai-kona-electric', 'Kona Electric', 'suv', 'BEV', 500000000, 'SUV listrik kecil yang lincah dan efisien.', [C.white, C.sky, C.grey, C.green], ev('Single motor', '201 hp', '255 Nm', '64,8 kWh', '± 600 km', '5 penumpang')),
 
-  car('b-toyota', 'toyota-avanza', 'Avanza', 'mpv', 'ICE', 245000000, 'MPV sejuta umat. Irit, lega, gampang dirawat.', [C.white, C.silver, C.black, C.red], ice('1.5L 4-silinder', '106 ps', 'CVT / Manual', 'Bensin', '7 penumpang')),
-  car('b-toyota', 'toyota-innova-zenix', 'Innova Zenix', 'mpv', 'HEV', 470000000, 'Kijang generasi baru, ada versi hybrid yang hemat.', [C.white, C.black, C.grey, C.silver], ice('2.0L hybrid', '186 ps (gabungan)', 'e-CVT', 'Bensin + hybrid', '7 penumpang')),
-  car('b-toyota', 'toyota-fortuner', 'Fortuner', 'suv', 'ICE', 560000000, 'SUV ladder frame yang siap diajak ke mana saja.', [C.white, C.black, C.grey], ice('2.8L diesel', '204 ps', 'Otomatis 6-percepatan', 'Diesel', '7 penumpang')),
 
   car('b-honda', 'honda-brio', 'Brio', 'hatch', 'ICE', 175000000, 'City car favorit anak muda.', [C.orange, C.white, C.red, C.grey], ice('1.2L i-VTEC', '90 ps', 'CVT / Manual', 'Bensin', '5 penumpang')),
   car('b-honda', 'honda-hr-v', 'HR-V', 'suv', 'ICE', 400000000, 'SUV kompak dengan kabin paling fleksibel di kelasnya.', [C.white, C.grey, C.black, C.red], ice('1.5L i-VTEC / turbo', '121 – 177 ps', 'CVT', 'Bensin', '5 penumpang')),
@@ -137,6 +137,8 @@ export const cars = [
   car('b-hyundai', 'hyundai-creta', 'Creta', 'suv', 'ICE', 300000000, 'SUV kompak dengan fitur lengkap untuk harganya.', [C.white, C.blue, C.grey, C.black], ice('1.5L Smartstream', '115 ps', 'IVT / Manual', 'Bensin', '5 penumpang')),
   car('b-hyundai', 'hyundai-stargazer', 'Stargazer', 'mpv', 'ICE', 260000000, 'MPV dengan desain lampu yang beda sendiri.', [C.white, C.grey, C.sky], ice('1.5L Smartstream', '115 ps', 'IVT / Manual', 'Bensin', '7 penumpang')),
   car('b-hyundai', 'hyundai-santa-fe', 'Santa Fe', 'suv', 'HEV', 750000000, 'SUV besar yang kotak dan gagah, ada versi hybrid.', [C.green, C.white, C.black], ice('1.6 turbo hybrid / 2.5L', '235 ps (hybrid)', 'Otomatis 6/8-percepatan', 'Bensin + hybrid', '7 penumpang')),
+  ...toyotaLineup,
+  ...cheryLineup,
 ]
 
 export const consultants = [

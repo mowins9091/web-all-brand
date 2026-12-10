@@ -246,9 +246,27 @@ export default function CarDetail() {
         </div>
         <aside className="detail__side">
           <div className="price">
-            <small>Harga mulai (OTR Jakarta)</small>
+            <small>{t('car.price_from')}</small>
             <strong>{rupiahFull(car.price_from)}</strong>
             <span className="muted small">{car.price_note || 'Perkiraan. Harga final mengikuti pricelist dealer.'}</span>
+            {car.variants?.length > 0 && (
+              <table className="variants">
+                <caption className="sr-only">Harga per tipe</caption>
+                <tbody>
+                  {[...car.variants].sort((a, b) => a.price - b.price).map((x) => (
+                    <tr key={x.name}>
+                      <th scope="row">{x.name}</th>
+                      <td>{rupiahFull(x.price)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            )}
+            {car.brochure_url && (
+              <a className="btn btn--ghost btn--sm price__brochure" href={car.brochure_url} target="_blank" rel="noreferrer">
+                {t('car.brochure')}
+              </a>
+            )}
           </div>
           <LeadForm car={car} brand={brand} />
         </aside>

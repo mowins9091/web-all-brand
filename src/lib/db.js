@@ -10,7 +10,7 @@ export const supabase = url && key ? createClient(url, key) : null
 export const isDemo = !supabase
 
 const TABLES = ['brands', 'cars', 'articles', 'leads', 'consultants', 'keywords', 'article_scores', 'agent_tasks', 'social_posts', 'contacts', 'promos', 'site_content']
-const LS = 'paviliun-demo-v2'
+const LS = 'paviliun-demo-v3'
 
 function loadLocal() {
   try {

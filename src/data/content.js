@@ -29,6 +29,8 @@ export const CONTENT = [
   { group: 'Beranda: promo', items: [
     ['promo.title', 'Judul bagian promo', 'Promo bulan ini'],
     ['promo.lede', 'Kalimat di bawah judul', 'Penawaran resmi dari dealer. Syarat dan stok mengikuti dealer masing-masing.', true],
+    ['promo.brand_title', 'Judul promo di halaman brand (nama brand ditambahkan)', 'Promo'],
+    ['promo.brand_empty', 'Teks bila brand belum punya promo (nama brand ditambahkan)', 'Belum ada promo yang berjalan untuk'],
     ['promo.empty', 'Teks bila belum ada promo', 'Belum ada promo yang berjalan. Cek lagi minggu depan.'],
     ['promo.cta', 'Tombol bawaan kartu promo', 'Tanya promo ini'],
     ['promo.until', 'Awalan tanggal berakhir', 'Berlaku sampai'],
@@ -52,6 +54,8 @@ export const CONTENT = [
     ['articles.upcoming', 'Judul jadwal berikutnya', 'Segera tayang'],
   ] },
   { group: 'Halaman mobil & form', items: [
+    ['car.price_from', 'Label harga', 'Harga mulai (OTR Jakarta)'],
+    ['car.brochure', 'Tombol unduh brosur', 'Unduh brosur (PDF)'],
     ['car.color_note', 'Catatan warna', 'Warna di layar bisa sedikit beda dengan aslinya. Tanyakan unit display ke sales consultant.', true],
     ['lead.title', 'Judul form (nama mobil ditambahkan otomatis)', 'Minta penawaran'],
     ['lead.lede', 'Kalimat di bawah judul form', 'Isi singkat saja. Sales consultant resmi yang akan menghubungi kamu.', true],

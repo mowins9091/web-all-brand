@@ -10,6 +10,8 @@ const read = (f) => fs.readFileSync(f, 'utf8')
 
 const brands = [...read('src/data/seed.js').matchAll(/slug: '([a-z0-9-]+)', name:/g)].map((m) => m[1])
 const cars = [...read('src/data/seed.js').matchAll(/^\s*car\('b-[a-z-]+', '([a-z0-9-]+)'/gm)].map((m) => m[1])
+const lineup = read('src/data/lineup.js')
+cars.push(...[...lineup.matchAll(/^\s*t\('([a-z0-9-]+)'/gm)].map((m) => `toyota-${m[1]}`), ...[...lineup.matchAll(/^\s*ch\('b-[a-z-]+', '([a-z0-9-]+)'/gm)].map((m) => `chery-${m[1]}`))
 const allArticles = JSON.parse(read('src/data/artikel.json'))
 const articles = allArticles.map((a) => a.slug)
 const liveArticles = allArticles.filter((a) => ['siap', 'published'].includes(a.status) && new Date(a.jadwal_terbit) <= new Date()).map((a) => `artikel/${a.slug}`)

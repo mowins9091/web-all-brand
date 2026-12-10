@@ -8,7 +8,7 @@ import { slugify } from '../lib/hooks.js'
 //  1. Array model: [{ "slug": "byd-seal", "specs": [...], "price_from": 639000000, ... }]
 //     Model baru dibuat bila slug belum ada dan "brand" (slug/nama brand) + "name" diisi.
 //  2. Peta slug → spesifikasi: { "byd-seal": [{ "group": "Performa", "label": "Tenaga", "value": "308 hp" }] }
-const FIELDS = ['name', 'body_type', 'powertrain', 'price_from', 'price_note', 'tagline', 'colors', 'interior', 'exterior', 'specs', 'published', 'sort']
+const FIELDS = ['name', 'body_type', 'powertrain', 'price_from', 'price_note', 'tagline', 'variants', 'colors', 'interior', 'exterior', 'specs', 'brochure_url', 'published', 'sort']
 
 // Ekspor memakai format yang sama dengan impor, jadi file hasil ekspor bisa diedit lalu diimpor lagi.
 export const exportCars = (cars, brands, full = true) => {
@@ -16,7 +16,7 @@ export const exportCars = (cars, brands, full = true) => {
   return JSON.stringify(
     cars.map((c) =>
       full
-        ? { slug: c.slug, brand: B[c.brand_id], ...Object.fromEntries(FIELDS.map((k) => [k, c[k] ?? (['colors', 'interior', 'exterior', 'specs'].includes(k) ? [] : null)])) }
+        ? { slug: c.slug, brand: B[c.brand_id], ...Object.fromEntries(FIELDS.map((k) => [k, c[k] ?? (['colors', 'interior', 'exterior', 'specs', 'variants'].includes(k) ? [] : null)])) }
         : { slug: c.slug, brand: B[c.brand_id], name: c.name, price_from: c.price_from, specs: c.specs }
     ),
     null,

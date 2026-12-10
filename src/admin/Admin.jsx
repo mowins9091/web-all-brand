@@ -177,6 +177,8 @@ function Cars() {
         { key: 'price_from', label: 'Harga mulai (Rp)', type: 'number' },
         { key: 'price_note', label: 'Catatan harga' },
         { key: 'tagline', label: 'Kalimat singkat', type: 'textarea', rows: 2 },
+        { key: 'variants', label: 'Tipe & harga', type: 'list', itemLabel: 'tipe', fields: [{ key: 'name', label: 'Nama tipe' }, { key: 'price', label: 'Harga OTR (Rp)', type: 'number' }] },
+        { key: 'brochure_url', label: 'Link brosur PDF', hint: 'mis. dari Google Drive atau Supabase Storage' },
         { key: 'published', label: 'Tampil di website', type: 'checkbox' },
         { key: 'sort', label: 'Urutan di podium', type: 'number' },
         { key: 'colors', label: 'Palet warna', type: 'list', itemLabel: 'warna', fields: [{ key: 'name', label: 'Nama warna' }, { key: 'hex', label: 'Warna', type: 'color' }, { key: 'image_url', label: 'Foto mobil warna ini (PNG transparan, tampak samping)', type: 'image', folder: 'mobil', wide: true }] },

@@ -225,3 +225,14 @@ body:has(.stage) .cta-float { display: none; }
   .promos__grid { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 82%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px; margin-right: calc(-1 * var(--gutter, 16px)); }
   .promo { scroll-snap-align: start; }
 }
+.variants { width: 100%; border-collapse: collapse; margin-top: 14px; font-size: 0.86rem; }
+.variants th, .variants td { padding: 7px 0; border-top: 1px solid var(--line); text-align: left; font-weight: 400; }
+.variants td { text-align: right; font-weight: 600; white-space: nowrap; padding-left: 12px; }
+.price__brochure { margin-top: 12px; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+/* Banyak tipe (mis. Toyota): baris tipe pindah ke bawah, bisa digeser, dan tidak melebarkan halaman. */
+.stage { overflow-x: clip; }
+.stage__top { min-width: 0; }
+.stage__types { min-width: 0; scrollbar-width: none; scroll-behavior: smooth; }
+.stage__types::-webkit-scrollbar { display: none; }
+.stage__types.is-many { flex: 1 1 100%; margin-left: 0; mask-image: linear-gradient(90deg, #000 92%, transparent); }

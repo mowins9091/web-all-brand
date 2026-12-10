@@ -55,7 +55,8 @@ export default function BrandStage({ brand, cars, onBack, t = (k) => k }) {
   const sum = parseInt(hex.slice(1, 3), 16) + parseInt(hex.slice(3, 5), 16) + parseInt(hex.slice(5, 7), 16)
   const band = sum > 560 || sum < 150 ? brand?.accent || '#1f5fbf' : hex
   const bg = mix(band, '#ffffff', 0.86)
-  const specs = (car?.specs || []).slice(0, 5)
+  // Spesifikasi masih sedikit (mis. brosur belum ada): lengkapi strip dengan harga per tipe.
+  const specs = [...(car?.specs || []), ...(car?.variants || []).map((x) => ({ label: `Tipe ${x.name}`, value: rupiah(x.price) }))].slice(0, 5)
   // Ukuran nama model menyesuaikan panjang nama: nama pendek (G6) tidak boleh raksasa sampai mengalahkan mobilnya.
   const len = Math.max(4, car?.name?.length || 4)
   const titleSize = `min(12.5rem, ${Math.min(16, Math.round(130 / len))}vw)`
@@ -73,10 +74,11 @@ export default function BrandStage({ brand, cars, onBack, t = (k) => k }) {
           <span className="stage__logo"><LogoMark brand={brand} /></span>
           <span>{brand?.name}</span>
         </div>
-        <div className="stage__types" role="tablist" aria-label="Tipe mobil">
+        <div className={'stage__types' + (cars.length > 6 ? ' is-many' : '')} role="tablist" aria-label="Tipe mobil">
           {cars.map((c, k) => (
             <button key={c.id} role="tab" aria-selected={k === i} className={k === i ? 'is-on' : ''} onClick={() => { setDir(k > i ? 1 : -1); setI(k) }}>
               {c.name}
+              {k === i && <span ref={(el) => el?.parentElement?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' })} hidden />}
               {k === i && <motion.span layoutId="type-pill" className="stage__pill" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
             </button>
           ))}

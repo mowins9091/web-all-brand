@@ -27,7 +27,7 @@ const ICON = {
 }
 const iconFor = (label) => ICON[Object.keys(ICON).find((k) => label.includes(k)) || (/Torsi|Tenaga/.test(label) ? 'Tenaga' : /Jarak/.test(label) ? 'Jarak' : 'default')]
 
-export default function BrandStage({ brand, cars, onBack }) {
+export default function BrandStage({ brand, cars, onBack, t = (k) => k }) {
   const [i, setI] = useState(0)
   const [dir, setDir] = useState(1)
   const nav = useNavigate()
@@ -67,7 +67,7 @@ export default function BrandStage({ brand, cars, onBack }) {
 
       <div className="stage__top">
         <button className="stage__back" onClick={onBack}>
-          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg> Semua brand
+          <svg viewBox="0 0 24 24"><path d="M15 5 8 12l7 7" /></svg> {t('stage.back')}
         </button>
         <div className="stage__brand">
           <span className="stage__logo"><LogoMark brand={brand} /></span>
@@ -127,19 +127,19 @@ export default function BrandStage({ brand, cars, onBack }) {
           )}
         </div>
       ) : (
-        <p className="stage__empty">Belum ada model untuk brand ini. Tambahkan lewat halaman admin.</p>
+        <p className="stage__empty">{t('stage.empty')}</p>
       )}
 
       {car && (
         <motion.div key={'s' + car.id} className="stage__specs" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.45 }}>
           <div className="stage__specs-head">
             <div>
-              <small>{car.powertrain} · mulai {rupiah(car.price_from)}</small>
+              <small>{car.powertrain} · {t('stage.from')} {rupiah(car.price_from)}</small>
               <strong>{car.tagline}</strong>
             </div>
             <span className="stage__cta">
               <CtaButton brandId={car.brand_id} carName={`${brand.name} ${car.name}`} className="btn btn--lime btn--sm" />
-              <button className="btn btn--solid btn--sm" onClick={() => nav(`/mobil/${car.slug}`)}>Lihat warna & detail</button>
+              <button className="btn btn--solid btn--sm" onClick={() => nav(`/mobil/${car.slug}`)}>{t('stage.detail')}</button>
             </span>
           </div>
           <ul>

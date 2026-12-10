@@ -3,11 +3,13 @@ import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { Page } from '../components/Layout.jsx'
 import { useSeo, useTable, fmtDate } from '../lib/hooks.js'
+import { useContent } from '../lib/content.js'
 import { isLive } from '../lib/db.js'
 import { md, headings, anchor } from '../lib/markdown.js'
 
 export function ArticleList() {
   const { rows } = useTable('articles', { order: 'publish_at', ascending: false })
+  const { t } = useContent()
   const { rows: brands } = useTable('brands')
   const [f, setF] = useState('')
   const live = rows.filter(isLive).filter((a) => !f || a.brands?.includes(f))
@@ -20,9 +22,9 @@ export function ArticleList() {
   return (
     <Page className="articles">
       <header className="articles__head">
-        <p className="eyebrow">Jurnal Paviliun</p>
-        <h1 className="display">Bacaan sebelum tanda tangan SPK.</h1>
-        <p className="lede">Artikel baru tayang setiap hari pukul 08.00 dan 20.00 WIB.</p>
+        <p className="eyebrow">{t('articles.eyebrow')}</p>
+        <h1 className="display">{t('articles.title')}</h1>
+        <p className="lede">{t('articles.lede')}</p>
       </header>
       <div className="filters">
         <button className={!f ? 'is-on' : ''} onClick={() => setF('')}>Semua</button>
@@ -33,7 +35,7 @@ export function ArticleList() {
         ))}
       </div>
       <div className="articles__grid">
-        {live.length === 0 && <p className="muted">Belum ada artikel yang tayang untuk filter ini.</p>}
+        {live.length === 0 && <p className="muted">{t('articles.empty')}</p>}
         {live.map((a, k) => (
           <motion.div key={a.id} layout initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: k * 0.05 }}>
             <Link to={`/artikel/${a.slug}`} className={'card-article' + (k === 0 && !f ? ' card-article--lead' : '')}>
@@ -47,7 +49,7 @@ export function ArticleList() {
       </div>
       {upcoming.length > 0 && (
         <section className="upcoming">
-          <h2 className="section-title">Segera tayang</h2>
+          <h2 className="section-title">{t('articles.upcoming')}</h2>
           <ol>
             {upcoming.map((a) => (
               <li key={a.id}>

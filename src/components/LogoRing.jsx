@@ -33,7 +33,7 @@ function RingItem({ brand, index, count, rot, radius, onPick, onFocus }) {
   )
 }
 
-export default function LogoRing({ brands, onPick }) {
+export default function LogoRing({ brands, onPick, ctaLabel = 'Lihat mobil' }) {
   const rot = useMotionValue(0)
   const [paused, setPaused] = useState(false)
   const [front, setFront] = useState(0)
@@ -102,7 +102,7 @@ export default function LogoRing({ brands, onPick }) {
           <strong>{brands[front]?.name}</strong>
           <small>{brands[front]?.tagline}</small>
           <button className="btn btn--solid" onClick={() => brands[front] && onPick(brands[front])}>
-            Lihat mobil {brands[front]?.name}
+            {ctaLabel} {brands[front]?.name}
           </button>
         </motion.div>
         <button className="ring__arrow" onClick={() => nudge(1)} aria-label="Putar ke kanan">

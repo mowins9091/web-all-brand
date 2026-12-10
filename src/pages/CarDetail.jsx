@@ -7,6 +7,7 @@ import { LogoMark } from '../components/BrandLogo.jsx'
 import { useSeo, useTable, rupiah, rupiahFull } from '../lib/hooks.js'
 import { upsert } from '../lib/db.js'
 import { CtaButton } from '../components/Contact.jsx'
+import { useContent } from '../lib/content.js'
 
 const TABS = [
   ['warna', 'Eksterior'],
@@ -15,6 +16,7 @@ const TABS = [
 ]
 
 function LeadForm({ car, brand }) {
+  const { t } = useContent()
   const { rows: consultants } = useTable('consultants')
   const [state, setState] = useState('idle')
   const [err, setErr] = useState('')
@@ -51,13 +53,13 @@ function LeadForm({ car, brand }) {
               <motion.circle cx="26" cy="26" r="24" fill="none" stroke="currentColor" strokeWidth="1.5" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 0.6 }} />
               <motion.path d="M15 27l7 7 15-16" fill="none" stroke="currentColor" strokeWidth="2" initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ delay: 0.5, duration: 0.4 }} />
             </svg>
-            <h3>Terima kasih, data sudah kami terima.</h3>
-            <p>Sales consultant {brand.name} akan menghubungi lewat WhatsApp, biasanya di hari yang sama pada jam kerja.</p>
+            <h3>{t('lead.ok_title')}</h3>
+            <p>{t('lead.ok_text')}</p>
           </motion.div>
         ) : (
           <motion.form key="f" onSubmit={submit} initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}>
-            <h3>Minta penawaran {car.name}</h3>
-            <p className="muted">Isi singkat saja. Sales consultant resmi yang akan menghubungi kamu.</p>
+            <h3>{t('lead.title')} {car.name}</h3>
+            <p className="muted">{t('lead.lede')}</p>
             <label>Nama<input name="name" required autoComplete="name" /></label>
             <label>No. WhatsApp<input name="phone" required inputMode="tel" autoComplete="tel" placeholder="0812…" /></label>
             <label>Kota<input name="city" required autoComplete="address-level2" /></label>
@@ -80,10 +82,10 @@ function LeadForm({ car, brand }) {
             <label>Pesan (opsional)<textarea name="message" rows="2" /></label>
             {err && <p className="err">{err}</p>}
             <button className="btn btn--solid btn--block" disabled={state === 'sending'}>
-              {state === 'sending' ? 'Mengirim…' : 'Hubungi saya'}
+              {state === 'sending' ? 'Mengirim…' : t('lead.submit')}
             </button>
             <div className="lead__alt">
-              <span className="muted small">atau langsung</span>
+              <span className="muted small">{t('lead.alt')}</span>
               <CtaButton brandId={brand.id} carName={`${brand.name} ${car.name}`} className="btn btn--lime btn--block" />
             </div>
           </motion.form>
@@ -94,6 +96,7 @@ function LeadForm({ car, brand }) {
 }
 
 export default function CarDetail() {
+  const { t } = useContent()
   const { slug } = useParams()
   const { rows: cars, loading } = useTable('cars')
   const { rows: brands } = useTable('brands')
@@ -195,7 +198,7 @@ export default function CarDetail() {
                       {c.name}
                     </button>
                   ))}
-                  <p className="muted small">Warna di layar bisa sedikit beda dengan aslinya. Tanyakan unit display ke sales consultant.</p>
+                  <p className="muted small">{t('car.color_note')}</p>
                   {car.exterior?.some((x) => x.image_url) && (
                     <div className="interior exterior">
                       {car.exterior.filter((x) => x.image_url).map((x, k) => (

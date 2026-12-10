@@ -145,6 +145,17 @@ export const consultants = [
   { id: 's-3', brand_id: 'b-xpeng', name: 'Maya Lestari', whatsapp: '6281200000003', area: 'Jakarta Pusat' },
 ]
 
+// Isi website yang diubah dari admin (kosong = pakai tulisan bawaan di src/data/content.js).
+export const site_content = []
+
+// Promo per brand untuk beranda. brand_id kosong = promo umum. Contoh, ganti lewat Admin > Promo.
+const inDays = (d) => new Date(Date.now() + d * 864e5).toISOString()
+export const promos = [
+  { id: 'p-1', brand_id: 'b-byd', title: 'DP mulai 10% untuk BYD Atto 3', description: 'Cicilan ringan dengan leasing rekanan, termasuk wallbox charger gratis.', badge: 'DP 10%', start_at: inDays(-3), end_at: inDays(25), active: true, sort: 1 },
+  { id: 'p-2', brand_id: 'b-toyota', title: 'Tukar tambah Toyota bonus Rp 10 juta', description: 'Bawa mobil lama kamu, dapat potongan tambahan untuk semua model bensin dan hybrid.', badge: 'Trade-in', start_at: inDays(-1), end_at: inDays(30), active: true, sort: 2 },
+  { id: 'p-3', brand_id: 'b-xpeng', title: 'Test drive XPENG di rumah', description: 'Unit G6 dan X9 diantar ke rumah untuk area Jabodetabek. Gratis, tanpa komitmen.', badge: 'Gratis', start_at: inDays(-5), end_at: inDays(20), active: true, sort: 3 },
+]
+
 // Kontak person untuk menu Kontak dan tombol call to action. Nomor contoh, ganti lewat Admin > Kontak.
 export const contacts = [
   { id: 'k-1', name: 'Tim Paviliun', role: 'Layanan pelanggan', whatsapp: '6281200000000', phone: '021-0000000', email: 'halo@contoh.id', cta_label: 'Tanya via WhatsApp', in_menu: true, in_cta: true, active: true, sort: 1 },

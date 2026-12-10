@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { isDemo } from '../lib/db.js'
 import { ContactList, CtaButton } from './Contact.jsx'
+import { useContent } from '../lib/content.js'
 
 export function Page({ children, className = '' }) {
   return (
@@ -19,6 +20,7 @@ export function Page({ children, className = '' }) {
 }
 
 export function Nav() {
+  const { t } = useContent()
   const [scrolled, setScrolled] = useState(false)
   const loc = useLocation()
   useEffect(() => {
@@ -40,15 +42,16 @@ export function Nav() {
         <span>Paviliun</span>
       </Link>
       <nav>
-        <NavLink to="/" end>Showroom</NavLink>
-        <NavLink to="/artikel">Artikel</NavLink>
-        <a href="#kontak">Kontak</a>
+        <NavLink to="/" end>{t('nav.showroom')}</NavLink>
+        <NavLink to="/artikel">{t('nav.artikel')}</NavLink>
+        <a href="#kontak">{t('nav.kontak')}</a>
       </nav>
     </header>
   )
 }
 
 export function Footer() {
+  const { t } = useContent()
   return (
     <footer className="footer" id="kontak">
       <div className="footer__grid">
@@ -56,26 +59,26 @@ export function Footer() {
           <div className="wordmark wordmark--lg">
             <span>Paviliun</span>
           </div>
-          <p>Satu tempat untuk melihat mobil listrik, PHEV, dan bensin dari berbagai merek. Pilih modelnya, kami sambungkan ke sales consultant resmi.</p>
+          <p>{t('footer.about')}</p>
         </div>
         <div>
-          <h4>Showroom</h4>
+          <h4>{t('footer.showroom')}</h4>
           <Link to="/showroom/premium">Paviliun Premium</Link>
           <Link to="/showroom/energi-baru">Energi Baru</Link>
           <Link to="/showroom/ice">Garasi Bensin</Link>
         </div>
         <div className="footer__contact">
-          <h4>Kontak</h4>
+          <h4>{t('footer.kontak')}</h4>
           <ContactList />
         </div>
         <div>
-          <h4>Baca</h4>
+          <h4>{t('footer.baca')}</h4>
           <Link to="/artikel">Semua artikel</Link>
         </div>
       </div>
       <div className="cta-float"><CtaButton className="btn btn--lime btn--float" /></div>
       <small>
-        © {new Date().getFullYear()} Paviliun. Harga dan spesifikasi dapat berubah sewaktu-waktu, konfirmasi ke sales consultant.
+        © {new Date().getFullYear()} Paviliun. {t('footer.note')}
         {isDemo && ' · Mode demo (data tersimpan di browser ini).'}
       </small>
     </footer>

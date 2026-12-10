@@ -4,6 +4,8 @@ import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Crud from './Crud.jsx'
 import Agents from './Agents.jsx'
 import JsonImport, { JsonExport } from './JsonImport.jsx'
+import SiteContent from './SiteContent.jsx'
+import { isPromoLive } from '../components/Promos.jsx'
 import { SEGMENTS } from '../data/seed.js'
 import { isDemo, isSignedIn, signIn, signOut, resetDemo, upsert, isLive } from '../lib/db.js'
 import { useTable, rupiah, fmtDate, seoScore, nextSlots } from '../lib/hooks.js'
@@ -300,6 +302,43 @@ function Consultants() {
   )
 }
 
+function Promos() {
+  const { rows: brands } = useTable('brands')
+  const { rows: cars } = useTable('cars')
+  const B = Object.fromEntries(brands.map((b) => [b.id, b]))
+  const status = (p) => (p.active === false ? ['nonaktif', 'warn'] : isPromoLive(p) ? ['tayang', 'ok'] : p.start_at && new Date(p.start_at) > new Date() ? ['terjadwal', ''] : ['berakhir', 'warn'])
+  return (
+    <Crud
+      table="promos"
+      title="Promo"
+      singular="Promo"
+      order="sort"
+      defaults={{ active: true, sort: 99, start_at: new Date().toISOString() }}
+      columns={[
+        { label: 'Gambar', render: (r) => (r.image_url ? <img className="mini-img" src={r.image_url} alt="" /> : <span className="mini-logo">{B[r.brand_id] ? <LogoMark brand={B[r.brand_id]} /> : '%'}</span>) },
+        { label: 'Promo', render: (r) => <><b>{r.title}</b><br /><small className="muted">{B[r.brand_id]?.name || 'Semua brand'}{r.badge && ` · ${r.badge}`}</small></> },
+        { label: 'Periode', render: (r) => <small>{fmtDate(r.start_at)}<br />s/d {r.end_at ? fmtDate(r.end_at) : 'tanpa batas'}</small> },
+        { label: 'Status', render: (r) => { const [l, c] = status(r); return <span className={`chip chip--${c}`}>{l}</span> } },
+        { label: 'Urutan', key: 'sort' },
+      ]}
+      fields={[
+        { key: 'title', label: 'Judul promo' },
+        { key: 'brand_id', label: 'Brand', hint: 'kosongkan untuk promo umum', type: 'select', options: brands.map((b) => ({ value: b.id, label: `${b.name} (${SEGMENTS.find((s) => s.key === b.segment)?.short})` })) },
+        { key: 'car_id', label: 'Model (opsional)', hint: 'tombol promo membuka halaman model ini', type: 'select', options: (d) => cars.filter((c) => !d.brand_id || c.brand_id === d.brand_id).map((c) => ({ value: c.id, label: `${B[c.brand_id]?.name || ''} ${c.name}` })) },
+        { key: 'badge', label: 'Label kecil', hint: 'mis. DP 10%, Cashback, Gratis' },
+        { key: 'description', label: 'Keterangan', type: 'textarea', rows: 3 },
+        { key: 'image_url', label: 'Gambar promo', type: 'image', folder: 'promo', hint: 'disarankan 16:9' },
+        { key: 'start_at', label: 'Mulai tayang (WIB)', type: 'datetime' },
+        { key: 'end_at', label: 'Berakhir (WIB)', type: 'datetime', hint: 'kosongkan bila tanpa batas' },
+        { key: 'cta_label', label: 'Teks tombol', hint: 'kosongkan untuk teks bawaan' },
+        { key: 'cta_url', label: 'Link tombol (opsional)', hint: 'kosong = WhatsApp kontak brand atau halaman model' },
+        { key: 'active', label: 'Aktif', type: 'checkbox' },
+        { key: 'sort', label: 'Urutan', type: 'number' },
+      ]}
+    />
+  )
+}
+
 function Contacts() {
   const { rows: brands } = useTable('brands')
   const B = Object.fromEntries(brands.map((b) => [b.id, b]))
@@ -447,6 +486,8 @@ const NAV = [
   ['brand', 'Brand'],
   ['artikel', 'Artikel'],
   ['leads', 'Leads'],
+  ['promo', 'Promo'],
+  ['isi', 'Isi Website'],
   ['sales', 'Sales Consultant'],
   ['kontak', 'Kontak & CTA'],
   ['seo', 'SEO & Skor'],
@@ -493,6 +534,8 @@ export default function Admin() {
             <Route path="artikel" element={<Articles />} />
             <Route path="leads" element={<Leads />} />
             <Route path="sales" element={<Consultants />} />
+            <Route path="promo" element={<Promos />} />
+            <Route path="isi" element={<SiteContent />} />
             <Route path="kontak" element={<Contacts />} />
             <Route path="seo" element={<Seo />} />
             <Route path="agen" element={<Agents />} />

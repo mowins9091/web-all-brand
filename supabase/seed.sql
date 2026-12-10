@@ -600,3 +600,8 @@ Charger portabel kecil umumnya bisa di 3.500 VA ke atas. Wall charger sekitar 7 
 insert into keywords (id,keyword,intent,volume,difficulty,target_url,cluster) values ('k-1','harga byd atto 3','transaksional',0,0,'/mobil/byd-atto-3','Harga mobil') on conflict (id) do nothing;
 insert into keywords (id,keyword,intent,volume,difficulty,target_url,cluster) values ('k-2','mobil listrik termurah 2026','komersial',0,0,'/artikel','EV') on conflict (id) do nothing;
 insert into keywords (id,keyword,intent,volume,difficulty,target_url,cluster) values ('k-3','phev adalah','informasional',0,0,'/artikel/mobil-listrik-phev-hybrid-atau-bensin','Edukasi') on conflict (id) do nothing;
+insert into promos (id,brand_id,title,description,badge,start_at,end_at,active,sort) values
+ ('p-1','b-byd','DP mulai 10% untuk BYD Atto 3','Cicilan ringan dengan leasing rekanan, termasuk wallbox charger gratis.','DP 10%',now()-interval '3 day',now()+interval '25 day',true,1),
+ ('p-2','b-toyota','Tukar tambah Toyota bonus Rp 10 juta','Bawa mobil lama kamu, dapat potongan tambahan untuk semua model bensin dan hybrid.','Trade-in',now()-interval '1 day',now()+interval '30 day',true,2),
+ ('p-3','b-xpeng','Test drive XPENG di rumah','Unit G6 dan X9 diantar ke rumah untuk area Jabodetabek. Gratis, tanpa komitmen.','Gratis',now()-interval '5 day',now()+interval '20 day',true,3)
+on conflict (id) do nothing;

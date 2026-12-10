@@ -47,6 +47,25 @@ create table if not exists contacts (
   created_at timestamptz default now(), updated_at timestamptz
 );
 
+-- Promo per brand untuk beranda (brand_id kosong = promo umum).
+create table if not exists promos (
+  id text primary key default gen_random_uuid()::text,
+  brand_id text references brands(id) on delete cascade,
+  car_id text references cars(id) on delete set null,
+  title text not null, description text, badge text, image_url text,
+  cta_label text, cta_url text,
+  start_at timestamptz default now(), end_at timestamptz,
+  active boolean default true, sort int default 99,
+  created_at timestamptz default now(), updated_at timestamptz
+);
+
+-- Tulisan website yang diubah dari Admin > Isi Website. id = kunci (mis. 'home.title1'), 'layout.home' = urutan bagian.
+create table if not exists site_content (
+  id text primary key,
+  value text,
+  created_at timestamptz default now(), updated_at timestamptz
+);
+
 create table if not exists leads (
   id text primary key default gen_random_uuid()::text,
   name text not null, phone text not null, city text,
@@ -112,7 +131,7 @@ alter table cars add column if not exists exterior jsonb default '[]';
 -- Pengunjung: boleh baca brand, mobil yang tampil, artikel yang sudah waktunya tayang; boleh kirim leads.
 -- Admin: pengguna yang login (buat akun admin di Authentication > Users) boleh semua.
 do $$ declare t text; begin
-  foreach t in array array['brands','cars','consultants','contacts','leads','articles','keywords','article_scores','agent_tasks','social_posts'] loop
+  foreach t in array array['brands','cars','consultants','contacts','promos','site_content','leads','articles','keywords','article_scores','agent_tasks','social_posts'] loop
     execute format('alter table %I enable row level security', t);
     execute format('drop policy if exists admin_all on %I', t);
     execute format('create policy admin_all on %I for all to authenticated using (true) with check (true)', t);
@@ -123,6 +142,10 @@ drop policy if exists public_read on brands;
 create policy public_read on brands for select to anon using (true);
 drop policy if exists public_read on cars;
 create policy public_read on cars for select to anon using (published);
+drop policy if exists public_read on promos;
+create policy public_read on promos for select to anon using (active and (start_at is null or start_at <= now()) and (end_at is null or end_at >= now()));
+drop policy if exists public_read on site_content;
+create policy public_read on site_content for select to anon using (true);
 drop policy if exists public_read on contacts;
 create policy public_read on contacts for select to anon using (active);
 drop policy if exists public_read on consultants;

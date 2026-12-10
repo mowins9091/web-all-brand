@@ -25,7 +25,7 @@ fs.writeFileSync(path.join(dist, '404.html'), html)
 
 // Admin = aplikasi terpisah di dist/admin/. Sub-halamannya diberi salinan HTML admin.
 const adminHtml = read(path.join(dist, 'admin', 'index.html'))
-const adminRoutes = ['mobil', 'brand', 'artikel', 'leads', 'sales', 'kontak', 'seo', 'agen']
+const adminRoutes = ['mobil', 'brand', 'artikel', 'leads', 'sales', 'kontak', 'promo', 'isi', 'seo', 'agen']
 for (const r of adminRoutes) {
   fs.mkdirSync(path.join(dist, 'admin', r), { recursive: true })
   fs.writeFileSync(path.join(dist, 'admin', r, 'index.html'), adminHtml)

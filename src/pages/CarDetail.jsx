@@ -107,7 +107,7 @@ export default function CarDetail() {
 
   useSeo({
     title: car && brand ? `${brand.name} ${car.name}: Harga, Warna & Spesifikasi | Paviliun` : 'Paviliun',
-    description: car && brand ? `${brand.name} ${car.name} mulai ${rupiah(car.price_from)}. ${car.tagline} Lihat pilihan warna, interior, spesifikasi, lalu minta penawaran.` : '',
+    description: car && brand ? `${brand.name} ${car.name}${car.price_from ? ` mulai ${rupiah(car.price_from)}` : ''}. ${car.tagline} Lihat pilihan warna, interior, spesifikasi, lalu minta penawaran.` : '',
     jsonLd: car && brand && {
       '@context': 'https://schema.org',
       '@type': 'Car',
@@ -115,7 +115,7 @@ export default function CarDetail() {
       brand: { '@type': 'Brand', name: brand.name },
       bodyType: car.body_type,
       color: car.colors?.map((c) => c.name).join(', '),
-      offers: { '@type': 'Offer', priceCurrency: 'IDR', price: car.price_from, availability: 'https://schema.org/InStock' },
+      ...(car.price_from ? { offers: { '@type': 'Offer', priceCurrency: 'IDR', price: car.price_from, availability: 'https://schema.org/InStock' } } : {}),
     },
   })
 
@@ -253,7 +253,7 @@ export default function CarDetail() {
               <table className="variants">
                 <caption className="sr-only">Harga per tipe</caption>
                 <tbody>
-                  {[...car.variants].sort((a, b) => a.price - b.price).map((x) => (
+                  {[...car.variants].sort((a, b) => (a.price || Infinity) - (b.price || Infinity)).map((x) => (
                     <tr key={x.name}>
                       <th scope="row">{x.name}</th>
                       <td>{rupiahFull(x.price)}</td>

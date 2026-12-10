@@ -117,7 +117,7 @@ export const chery = [
   ch('b-chery', 'tiggo-8-csh', 'Tiggo 8 CSH', 'suv', 'PHEV', [v('Comfort', 459900000), v('Premium', 529900000), v('AWD', 579900000)], { tagline: 'SUV 7 penumpang Super Hybrid.', colors: [W, K, col('Hijau', '#1f5a3a')] }),
   ch('b-chery', 'tiggo-cross-csh', 'Tiggo Cross CSH', 'suv', 'PHEV', [v('Premium', 339800000)], { tagline: 'SUV kompak Super Hybrid.', colors: [W, K, G, R] }),
   ch('b-chery', 'c5-csh', 'C5 CSH', 'suv', 'PHEV', [v('CSH', 409900000)], { tagline: 'Crossover Super Hybrid.', extra: 'Two tone & merah + Rp 5.000.000.', colors: [W, K, R] }),
-  ch('b-chery-ice', 'tiggo-cross', 'Tiggo Cross', 'suv', 'ICE', [v('Comfort', 264500000), v('Premium', 294500000), v('Sport', 304900000)], { tagline: 'SUV kompak bensin untuk keluarga muda.', colors: [W, K, G] }),
-  ch('b-chery-ice', 'tiggo-8', 'Tiggo 8', 'suv', 'ICE', [v('Comfort', 362500000), v('Premium', 422500000)], { tagline: 'SUV 7 penumpang bensin.', colors: [col('Biru', '#1c2f7a'), W, K] }),
-  ch('b-chery-ice', 'c5', 'C5', 'suv', 'ICE', [v('Z', 324900000), v('RZ', 354900000)], { tagline: 'Crossover bensin bergaya.', extra: 'Two tone & merah + Rp 5.000.000.', colors: [W, K, R] }),
+  ch('b-chery', 'tiggo-cross', 'Tiggo Cross', 'suv', 'ICE', [v('Comfort', 264500000), v('Premium', 294500000), v('Sport', 304900000)], { tagline: 'SUV kompak bensin untuk keluarga muda.', colors: [W, K, G] }),
+  ch('b-chery', 'tiggo-8', 'Tiggo 8', 'suv', 'ICE', [v('Comfort', 362500000), v('Premium', 422500000)], { tagline: 'SUV 7 penumpang bensin.', colors: [col('Biru', '#1c2f7a'), W, K] }),
+  ch('b-chery', 'c5', 'C5', 'suv', 'ICE', [v('Z', 324900000), v('RZ', 354900000)], { tagline: 'Crossover bensin bergaya.', extra: 'Two tone & merah + Rp 5.000.000.', colors: [W, K, R] }),
 ]

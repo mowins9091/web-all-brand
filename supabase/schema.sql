@@ -125,6 +125,7 @@ create table if not exists social_posts (
 
 -- Untuk database yang sudah dibuat dengan skema versi lama.
 alter table brands add column if not exists visible boolean default true;
+alter table brands add column if not exists segments text[] default '{}';  -- showroom tambahan, mis. {newenergy,ice}
 alter table cars add column if not exists exterior jsonb default '[]';
 alter table cars add column if not exists variants jsonb default '[]';  -- [{name, price}]
 alter table cars add column if not exists brochure_url text;

@@ -1,5 +1,7 @@
 import imported from './artikel.json'
 import { toyota as toyotaLineup, chery as cheryLineup } from './lineup.js'
+import katalogByd from './katalog/byd.json'
+import katalogXpeng from './katalog/xpeng.json'
 // Data contoh untuk versi pertama.
 // PENTING: harga dan spesifikasi di bawah adalah perkiraan untuk demo tampilan.
 // Wajib dicek ulang ke pricelist resmi tiap dealer sebelum website tayang.
@@ -32,13 +34,11 @@ export const brands = [
   { id: 'b-byd', slug: 'byd', name: 'BYD', segment: 'newenergy', tagline: 'Pemimpin pasar EV', accent: '#d9534f', sort: 1 },
   { id: 'b-geely', slug: 'geely', name: 'Geely', segment: 'newenergy', tagline: 'EV keluarga yang rapi', accent: '#5b8fd9', sort: 2 },
   { id: 'b-jaecoo', slug: 'jaecoo', name: 'JAECOO', segment: 'newenergy', tagline: 'SUV urban, PHEV & EV', accent: '#a7b59a', sort: 3 },
-  { id: 'b-hyundai-ev', slug: 'hyundai-ev', name: 'Hyundai', logo_key: 'hyundai', segment: 'newenergy', tagline: 'Ioniq & Kona Electric', accent: '#4f7fb8', sort: 4 },
-  { id: 'b-toyota', slug: 'toyota', name: 'Toyota', logo_key: 'toyota', segment: 'ice', tagline: 'Andalan keluarga Indonesia', accent: '#d64545', sort: 1 },
+  { id: 'b-toyota', slug: 'toyota', name: 'Toyota', logo_key: 'toyota', segment: 'ice', segments: ['ice', 'newenergy'], tagline: 'Andalan keluarga Indonesia', accent: '#d64545', sort: 1 },
   { id: 'b-honda', slug: 'honda', name: 'Honda', logo_key: 'honda', segment: 'ice', tagline: 'Gesit dan irit', accent: '#c94b4b', sort: 2 },
   { id: 'b-daihatsu', slug: 'daihatsu', name: 'Daihatsu', segment: 'ice', tagline: 'Sahabat keluarga', accent: '#5a7fa6', sort: 3 },
-  { id: 'b-chery', slug: 'chery', name: 'Chery', logo_key: 'chery', segment: 'newenergy', tagline: 'EV & Super Hybrid', accent: '#b01e2f', sort: 5 },
-  { id: 'b-chery-ice', slug: 'chery-bensin', name: 'Chery', logo_key: 'chery', segment: 'ice', tagline: 'Tiggo & C5 bensin', accent: '#b01e2f', sort: 5 },
-  { id: 'b-hyundai', slug: 'hyundai', name: 'Hyundai', logo_key: 'hyundai', segment: 'ice', tagline: 'SUV dan MPV bensin', accent: '#4f7fb8', sort: 4 },
+  { id: 'b-chery', slug: 'chery', name: 'Chery', logo_key: 'chery', segment: 'newenergy', segments: ['newenergy', 'ice'], tagline: 'EV, Super Hybrid & bensin', accent: '#b01e2f', sort: 5 },
+  { id: 'b-hyundai', slug: 'hyundai', name: 'Hyundai', logo_key: 'hyundai', segment: 'ice', segments: ['newenergy', 'ice'], tagline: 'Ioniq, Kona Electric, Creta, Stargazer', accent: '#4f7fb8', sort: 4 },
 ]
 
 const C = {
@@ -122,8 +122,8 @@ export const cars = [
   car('b-jaecoo', 'jaecoo-j7-shs', 'J7 SHS', 'suv', 'PHEV', 500000000, 'PHEV untuk yang mau listrik di kota, bensin di luar kota.', [C.green, C.white, C.black, C.sand], phev('1.5 turbo + motor', '± 340 hp', '18,3 kWh', '± 90 km', '5 penumpang')),
   car('b-jaecoo', 'jaecoo-j5-ev', 'J5 EV', 'suv', 'BEV', 300000000, 'SUV listrik kompak dengan harga paling ramah dompet.', [C.sand, C.white, C.grey], ev('Single motor', '211 hp', '288 Nm', '60,9 kWh', '± 460 km', '5 penumpang')),
 
-  car('b-hyundai-ev', 'hyundai-ioniq-5', 'Ioniq 5', 'hatch', 'BEV', 750000000, 'Ikon desain piksel, dirakit di Cikarang.', [C.silver, C.white, C.teal, C.black], ev('Single motor', '217 hp', '350 Nm', '72,6 kWh', '± 480 km', '5 penumpang')),
-  car('b-hyundai-ev', 'hyundai-kona-electric', 'Kona Electric', 'suv', 'BEV', 500000000, 'SUV listrik kecil yang lincah dan efisien.', [C.white, C.sky, C.grey, C.green], ev('Single motor', '201 hp', '255 Nm', '64,8 kWh', '± 600 km', '5 penumpang')),
+  car('b-hyundai', 'hyundai-ioniq-5', 'Ioniq 5', 'hatch', 'BEV', 750000000, 'Ikon desain piksel, dirakit di Cikarang.', [C.silver, C.white, C.teal, C.black], ev('Single motor', '217 hp', '350 Nm', '72,6 kWh', '± 480 km', '5 penumpang')),
+  car('b-hyundai', 'hyundai-kona-electric', 'Kona Electric', 'suv', 'BEV', 500000000, 'SUV listrik kecil yang lincah dan efisien.', [C.white, C.sky, C.grey, C.green], ev('Single motor', '201 hp', '255 Nm', '64,8 kWh', '± 600 km', '5 penumpang')),
 
 
   car('b-honda', 'honda-brio', 'Brio', 'hatch', 'ICE', 175000000, 'City car favorit anak muda.', [C.orange, C.white, C.red, C.grey], ice('1.2L i-VTEC', '90 ps', 'CVT / Manual', 'Bensin', '5 penumpang')),
@@ -140,6 +140,17 @@ export const cars = [
   ...toyotaLineup,
   ...cheryLineup,
 ]
+
+// Data katalog resmi (file yang sama dengan JSON impor admin). Model yang sudah ada diperbarui,
+// model baru ditambahkan. Path brosur ditulis untuk situs live, jadi disesuaikan dengan BASE_URL.
+const BRAND_ID = { byd: 'b-byd', xpeng: 'b-xpeng' }
+const fixUrl = (u) => (u ? u.replace(/^\/web-all-brand\//, import.meta.env.BASE_URL) : u)
+for (const { brand, ...it } of [...katalogByd, ...katalogXpeng]) {
+  const row = { ...it, brochure_url: fixUrl(it.brochure_url) }
+  const cur = cars.find((c) => c.slug === it.slug)
+  if (cur) Object.assign(cur, row)
+  else cars.push({ id: `c-${it.slug}`, brand_id: BRAND_ID[brand], interior: [], exterior: [], published: true, sort: cars.length + 1, ...row })
+}
 
 export const consultants = [
   { id: 's-1', brand_id: 'b-byd', name: 'Rina Wulandari', whatsapp: '6281200000001', area: 'Jakarta Selatan' },

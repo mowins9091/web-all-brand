@@ -56,7 +56,7 @@ export default function BrandStage({ brand, cars, onBack, t = (k) => k }) {
   const band = sum > 560 || sum < 150 ? brand?.accent || '#1f5fbf' : hex
   const bg = mix(band, '#ffffff', 0.86)
   // Spesifikasi masih sedikit (mis. brosur belum ada): lengkapi strip dengan harga per tipe.
-  const specs = [...(car?.specs || []), ...(car?.variants || []).map((x) => ({ label: `Tipe ${x.name}`, value: rupiah(x.price) }))].slice(0, 5)
+  const specs = [...(car?.specs || []), ...(car?.variants || []).filter((x) => x.price).map((x) => ({ label: `Tipe ${x.name}`, value: rupiah(x.price) }))].slice(0, 5)
   // Ukuran nama model menyesuaikan panjang nama: nama pendek (G6) tidak boleh raksasa sampai mengalahkan mobilnya.
   const len = Math.max(4, car?.name?.length || 4)
   const titleSize = `min(12.5rem, ${Math.min(16, Math.round(130 / len))}vw)`
@@ -136,7 +136,7 @@ export default function BrandStage({ brand, cars, onBack, t = (k) => k }) {
         <motion.div key={'s' + car.id} className="stage__specs" initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.25, duration: 0.45 }}>
           <div className="stage__specs-head">
             <div>
-              <small>{car.powertrain} · {t('stage.from')} {rupiah(car.price_from)}</small>
+              <small>{car.powertrain} · {car.price_from ? `${t('stage.from')} ${rupiah(car.price_from)}` : rupiah(null)}</small>
               <strong>{car.tagline}</strong>
             </div>
             <span className="stage__cta">

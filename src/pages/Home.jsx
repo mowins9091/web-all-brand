@@ -20,7 +20,10 @@ export default function Home() {
   const brands = useMemo(() => allBrands.filter((b) => b.visible !== false), [allBrands])
   // Rute: /showroom/:segmen (premium | energi-baru | ice), /brand/:slug, atau ?zona=
   const SEG_ALIAS = { premium: 'premium', 'energi-baru': 'newenergy', newenergy: 'newenergy', ev: 'newenergy', ice: 'ice' }
-  const routeBrand = route.brand && (brands.find((b) => b.slug === route.brand) || brands.find((b) => (b.logo_key || b.slug) === route.brand))
+  // Alamat lama brand ganda diarahkan ke brand gabungan.
+  const LEGACY = { 'hyundai-ev': 'hyundai', 'chery-bensin': 'chery' }
+  const brandSlug = LEGACY[route.brand] || route.brand
+  const routeBrand = brandSlug && (brands.find((b) => b.slug === brandSlug) || brands.find((b) => (b.logo_key || b.slug) === brandSlug))
   // Filter segmen di cincin logo: '' = semua brand.
   const zone = SEG_ALIAS[route.segment] || SEG_ALIAS[params.get('zona')] || ''
   const setZone = (k) => navigate(k ? `/showroom/${k === 'newenergy' ? 'energi-baru' : k}` : '/', { replace: true })
@@ -32,7 +35,7 @@ export default function Home() {
   const ringBrands = useMemo(() => {
     const seen = new Set()
     return brands
-      .filter((b) => !zone || b.segment === zone)
+      .filter((b) => !zone || b.segment === zone || b.segments?.includes(zone))
       .sort((a, b) => SEGMENTS.findIndex((s) => s.key === a.segment) - SEGMENTS.findIndex((s) => s.key === b.segment) || (a.sort ?? 0) - (b.sort ?? 0))
       .filter((b) => (seen.has(key(b)) ? false : seen.add(key(b))))
   }, [brands, zone])

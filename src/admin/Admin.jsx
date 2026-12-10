@@ -139,6 +139,7 @@ function Brands() {
         { key: 'name', label: 'Nama brand' },
         { key: 'slug', label: 'Slug URL', slugFrom: 'name' },
         { key: 'segment', label: 'Showroom', type: 'select', options: SEGMENTS.map((s) => ({ value: s.key, label: s.name })) },
+        { key: 'segments', label: 'Juga tampil di showroom', type: 'tags', hint: 'isi premium, newenergy, atau ice (pisahkan koma)' },
         { key: 'logo_url', label: 'Logo', type: 'image', folder: 'logo', hint: 'SVG atau PNG transparan. Kosongkan untuk memakai emblem bawaan.' },
         { key: 'visible', label: 'Tampil di website', type: 'checkbox' },
         { key: 'tagline', label: 'Tagline' },

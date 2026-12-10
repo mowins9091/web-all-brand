@@ -19,7 +19,7 @@ export function useTable(table, opts) {
 export const rupiah = (n) =>
   !n ? 'Hubungi dealer' : n >= 1e9 ? 'Rp ' + (Math.round(n / 1e8) / 10).toLocaleString('id-ID') + ' miliar' : 'Rp ' + Math.round(n / 1e6).toLocaleString('id-ID') + ' juta'
 
-export const rupiahFull = (n) => (n ? 'Rp ' + Number(n).toLocaleString('id-ID') : '-')
+export const rupiahFull = (n) => (n ? 'Rp ' + Number(n).toLocaleString('id-ID') : 'Hubungi dealer')
 
 const SITE = 'Paviliun'
 export function useSeo({ title, description, jsonLd, canonical }) {

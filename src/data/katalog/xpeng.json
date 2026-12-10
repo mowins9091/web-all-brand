@@ -1,0 +1,376 @@
+[
+  {
+    "slug": "xpeng-g6",
+    "brand": "xpeng",
+    "name": "G6",
+    "variants": [
+      {
+        "name": "Pro",
+        "price": null
+      },
+      {
+        "name": "Pro AWD Performance",
+        "price": null
+      }
+    ],
+    "brochure_url": "/web-all-brand/brosur/xpeng/g6-pro.pdf",
+    "colors": [
+      {
+        "name": "Arctic White",
+        "hex": "#eef0f0",
+        "image_url": ""
+      },
+      {
+        "name": "Silver Frost",
+        "hex": "#c3c7cb",
+        "image_url": ""
+      },
+      {
+        "name": "Graphite Gray",
+        "hex": "#55595e",
+        "image_url": ""
+      },
+      {
+        "name": "Midnight Black",
+        "hex": "#17181b",
+        "image_url": ""
+      },
+      {
+        "name": "Stellar Purple",
+        "hex": "#a59ab0",
+        "image_url": ""
+      }
+    ],
+    "specs": [
+      {
+        "group": "Dimensi",
+        "label": "P × L × T",
+        "value": "4.758 × 1.920 × 1.650 mm"
+      },
+      {
+        "group": "Dimensi",
+        "label": "Jarak sumbu roda",
+        "value": "2.890 mm"
+      },
+      {
+        "group": "Dimensi",
+        "label": "Bagasi",
+        "value": "571 L (1.374 L jok belakang dilipat)"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Tenaga maks.",
+        "value": "218 kW (Pro) · 218 + 140 kW (AWD)"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Torsi maks.",
+        "value": "440 Nm (Pro) · 440 + 220 Nm (AWD)"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Akselerasi 0–100 km/j",
+        "value": "6,7 detik (Pro) · 4,13 detik (AWD)"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Kecepatan maks.",
+        "value": "202 km/j"
+      },
+      {
+        "group": "Baterai",
+        "label": "Kapasitas",
+        "value": "80,8 kWh LFP"
+      },
+      {
+        "group": "Baterai",
+        "label": "Jarak tempuh (Pro)",
+        "value": "600 km NEDC · 525 km WLTP"
+      },
+      {
+        "group": "Pengisian",
+        "label": "DC maks.",
+        "value": "451 kW, 10–80% ± 12 menit"
+      },
+      {
+        "group": "Pengisian",
+        "label": "AC",
+        "value": "11 kW"
+      },
+      {
+        "group": "Pengisian",
+        "label": "V2L",
+        "value": "Ada"
+      },
+      {
+        "group": "Kaki-kaki",
+        "label": "Velg",
+        "value": "20 inci"
+      },
+      {
+        "group": "Kaki-kaki",
+        "label": "Radius putar",
+        "value": "5,8 m"
+      },
+      {
+        "group": "Kabin",
+        "label": "Kapasitas",
+        "value": "5 penumpang"
+      },
+      {
+        "group": "Kabin",
+        "label": "Layar",
+        "value": "Dasbor 10,25\" · layar tengah 15,6\""
+      },
+      {
+        "group": "Kabin",
+        "label": "Audio",
+        "value": "XOPERA 2.0, 18 speaker"
+      }
+    ]
+  },
+  {
+    "slug": "xpeng-x9",
+    "brand": "xpeng",
+    "name": "X9",
+    "tagline": "MPV listrik tujuh kursi dengan suspensi udara dan setir roda belakang. Versi terbaru, baterai lebih besar.",
+    "variants": [
+      {
+        "name": "Standard Range",
+        "price": null
+      },
+      {
+        "name": "Long Range Pro",
+        "price": null
+      },
+      {
+        "name": "Long Range Pro+",
+        "price": null
+      },
+      {
+        "name": "Long Range Pro+ AWD",
+        "price": null
+      }
+    ],
+    "brochure_url": "/web-all-brand/brosur/xpeng/x9.pdf",
+    "colors": [
+      {
+        "name": "Matte Gray",
+        "hex": "#6f7378",
+        "image_url": ""
+      },
+      {
+        "name": "Midnight Black",
+        "hex": "#17181b",
+        "image_url": ""
+      },
+      {
+        "name": "Silver Frost",
+        "hex": "#c3c7cb",
+        "image_url": ""
+      },
+      {
+        "name": "Arctic White",
+        "hex": "#eef0f0",
+        "image_url": ""
+      }
+    ],
+    "specs": [
+      {
+        "group": "Dimensi",
+        "label": "P × L × T",
+        "value": "5.316 × 1.988 × 1.785 mm"
+      },
+      {
+        "group": "Dimensi",
+        "label": "Jarak sumbu roda",
+        "value": "3.160 mm"
+      },
+      {
+        "group": "Dimensi",
+        "label": "Bagasi",
+        "value": "721 L"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Tenaga maks.",
+        "value": "235 kW FWD · 370 kW AWD"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Torsi maks.",
+        "value": "450 Nm FWD · 640 Nm AWD"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Akselerasi 0–100 km/j",
+        "value": "8,2 detik (Standard) · 7,75 detik (Long Range) · 5,9 detik (AWD)"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Kecepatan maks.",
+        "value": "200 km/j"
+      },
+      {
+        "group": "Baterai",
+        "label": "Kapasitas",
+        "value": "94,8 kWh LFP (Standard) · 110 kWh NCM (Long Range)"
+      },
+      {
+        "group": "Baterai",
+        "label": "Jarak tempuh NEDC",
+        "value": "620 km (Standard) · 715 km (Long Range) · 670 km (AWD)"
+      },
+      {
+        "group": "Pengisian",
+        "label": "DC maks.",
+        "value": "537–542 kW, 10–80% ± 12 menit"
+      },
+      {
+        "group": "Pengisian",
+        "label": "AC",
+        "value": "11 kW"
+      },
+      {
+        "group": "Kaki-kaki",
+        "label": "Suspensi",
+        "value": "Udara dua ruang, setir roda belakang aktif"
+      },
+      {
+        "group": "Kaki-kaki",
+        "label": "Velg",
+        "value": "20 inci"
+      },
+      {
+        "group": "Kabin",
+        "label": "Kapasitas",
+        "value": "7 penumpang"
+      }
+    ]
+  },
+  {
+    "slug": "xpeng-g9l",
+    "brand": "xpeng",
+    "name": "G9L",
+    "body_type": "suv",
+    "powertrain": "BEV",
+    "price_note": "Harga belum ada di katalog. Hubungi dealer untuk harga OTR terbaru.",
+    "tagline": "SUV listrik enam kursi paling mewah di jajaran XPENG, dengan setir roda belakang dan suspensi udara.",
+    "variants": [
+      {
+        "name": "Ultra AWD Performance",
+        "price": null
+      }
+    ],
+    "brochure_url": "/web-all-brand/brosur/xpeng/g9l.pdf",
+    "colors": [
+      {
+        "name": "Waving Green",
+        "hex": "#1f4a3f",
+        "image_url": ""
+      },
+      {
+        "name": "Arctic White",
+        "hex": "#eef0f0",
+        "image_url": ""
+      },
+      {
+        "name": "Diamond Black",
+        "hex": "#17181b",
+        "image_url": ""
+      },
+      {
+        "name": "Mirror Gray",
+        "hex": "#5d6166",
+        "image_url": ""
+      }
+    ],
+    "specs": [
+      {
+        "group": "Dimensi",
+        "label": "P × L × T",
+        "value": "5.120 × 1.999 × 1.788 mm"
+      },
+      {
+        "group": "Dimensi",
+        "label": "Jarak sumbu roda",
+        "value": "3.100 mm"
+      },
+      {
+        "group": "Dimensi",
+        "label": "Ground clearance",
+        "value": "176 mm"
+      },
+      {
+        "group": "Dimensi",
+        "label": "Bagasi",
+        "value": "259 L (1.330 L baris ketiga dilipat)"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Motor",
+        "value": "Dual motor AWD"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Tenaga maks.",
+        "value": "430 kW (160 + 270)"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Torsi maks.",
+        "value": "695 Nm"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Akselerasi 0–100 km/j",
+        "value": "4,9 detik"
+      },
+      {
+        "group": "Penggerak",
+        "label": "Kecepatan maks.",
+        "value": "200 km/j"
+      },
+      {
+        "group": "Baterai",
+        "label": "Kapasitas",
+        "value": "110 kWh NCM"
+      },
+      {
+        "group": "Baterai",
+        "label": "Jarak tempuh NEDC",
+        "value": "648 km"
+      },
+      {
+        "group": "Pengisian",
+        "label": "DC 10–80%",
+        "value": "± 11,7 menit"
+      },
+      {
+        "group": "Pengisian",
+        "label": "V2L",
+        "value": "6 kW"
+      },
+      {
+        "group": "Kaki-kaki",
+        "label": "Suspensi",
+        "value": "Udara dua ruang + DCC, setir roda belakang"
+      },
+      {
+        "group": "Kaki-kaki",
+        "label": "Velg",
+        "value": "21 inci"
+      },
+      {
+        "group": "Kabin",
+        "label": "Kapasitas",
+        "value": "6 penumpang"
+      },
+      {
+        "group": "Kabin",
+        "label": "Layar",
+        "value": "Tengah 17,3\" · dasbor 8,8\" · layar atap 21,4\" · AR-HUD"
+      }
+    ]
+  }
+]

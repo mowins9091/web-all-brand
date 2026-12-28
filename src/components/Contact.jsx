@@ -18,7 +18,7 @@ export function pickCta(contacts, brandId) {
   return cta.find((c) => brandId && c.brand_id === brandId) || cta.find((c) => !c.brand_id) || null
 }
 
-export function CtaButton({ brandId, carName, className = 'btn btn--lime' }) {
+export function CtaButton({ brandId, carName, className = 'btn btn--gold' }) {
   const c = pickCta(useContacts(), brandId)
   if (!c) return null
   return (

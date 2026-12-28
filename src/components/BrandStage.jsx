@@ -140,7 +140,7 @@ export default function BrandStage({ brand, cars, onBack, t = (k) => k }) {
               <strong>{car.tagline}</strong>
             </div>
             <span className="stage__cta">
-              <CtaButton brandId={car.brand_id} carName={`${brand.name} ${car.name}`} className="btn btn--lime btn--sm" />
+              <CtaButton brandId={car.brand_id} carName={`${brand.name} ${car.name}`} className="btn btn--gold btn--sm" />
               <button className="btn btn--solid btn--sm" onClick={() => nav(`/mobil/${car.slug}`)}>{t('stage.detail')}</button>
             </span>
           </div>

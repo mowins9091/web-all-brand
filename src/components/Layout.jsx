@@ -73,7 +73,7 @@ export function Footer() {
           <Link to="/artikel">Semua artikel</Link>
         </div>
       </div>
-      <div className="cta-float"><CtaButton className="btn btn--lime btn--float" /></div>
+      <div className="cta-float"><CtaButton className="btn btn--gold btn--float" /></div>
       <small>
         © {new Date().getFullYear()} AutoverseCar. {t('footer.note')}
         {isDemo && ' · Mode demo (data tersimpan di browser ini).'}

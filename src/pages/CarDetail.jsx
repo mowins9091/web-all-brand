@@ -86,7 +86,7 @@ function LeadForm({ car, brand }) {
             </button>
             <div className="lead__alt">
               <span className="muted small">{t('lead.alt')}</span>
-              <CtaButton brandId={brand.id} carName={`${brand.name} ${car.name}`} className="btn btn--lime btn--block" />
+              <CtaButton brandId={brand.id} carName={`${brand.name} ${car.name}`} className="btn btn--gold btn--block" />
             </div>
           </motion.form>
         )}

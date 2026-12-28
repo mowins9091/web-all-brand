@@ -34,7 +34,7 @@ export default function Promos({ t, brands, brand }) {
           const href = p.cta_url || (car ? null : c ? waLink({ ...c, cta_message: `Halo, saya mau tanya promo "${p.title}".` }) : null)
           const label = p.cta_label || t('promo.cta')
           return (
-            <motion.article key={p.id} className="promo" style={{ '--accent': brand?.accent || '#a4ce4c' }} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}>
+            <motion.article key={p.id} className="promo" style={{ '--accent': brand?.accent || '#e0ab4a' }} initial={{ opacity: 0, y: 24 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: i * 0.06 }}>
               <div className="promo__img">
                 {p.image_url ? <img src={p.image_url} alt={p.title} loading="lazy" /> : <span className="promo__mark">{brand ? <LogoMark brand={brand} /> : '%'}</span>}
                 {p.badge && <em className="promo__badge">{p.badge}</em>}
@@ -45,9 +45,9 @@ export default function Promos({ t, brands, brand }) {
                 {p.description && <p>{p.description}</p>}
                 {p.end_at && <time>{t('promo.until')} {fmtDate(p.end_at).replace(/,? \d\d[.:]\d\d WIB$/, '')}</time>}
                 {car && !p.cta_url ? (
-                  <Link className="btn btn--lime btn--sm" to={`/mobil/${car.slug}`}>{label}</Link>
+                  <Link className="btn btn--gold btn--sm" to={`/mobil/${car.slug}`}>{label}</Link>
                 ) : href ? (
-                  <a className="btn btn--lime btn--sm" href={href} target="_blank" rel="noreferrer">{label}</a>
+                  <a className="btn btn--gold btn--sm" href={href} target="_blank" rel="noreferrer">{label}</a>
                 ) : null}
               </div>
             </motion.article>

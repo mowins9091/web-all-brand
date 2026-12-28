@@ -9,7 +9,7 @@ import katalogXpeng from './katalog/xpeng.json'
 export const SEGMENTS = [
   {
     key: 'premium',
-    name: 'Paviliun Premium',
+    name: 'Showroom Premium',
     short: 'Premium',
     blurb: 'Mobil listrik kelas atas. Kabin lega, teknologi berkendara paling baru, dan detail yang terasa mahal.',
   },
@@ -171,7 +171,7 @@ export const promos = [
 
 // Kontak person untuk menu Kontak dan tombol call to action. Nomor contoh, ganti lewat Admin > Kontak.
 export const contacts = [
-  { id: 'k-1', name: 'Tim Paviliun', role: 'Layanan pelanggan', whatsapp: '6281200000000', phone: '021-0000000', email: 'halo@contoh.id', cta_label: 'Tanya via WhatsApp', in_menu: true, in_cta: true, active: true, sort: 1 },
+  { id: 'k-1', name: 'Tim Autoverse ID', role: 'Layanan pelanggan', whatsapp: '6281200000000', phone: '021-0000000', email: 'halo@contoh.id', cta_label: 'Tanya via WhatsApp', in_menu: true, in_cta: true, active: true, sort: 1 },
 ]
 
 

@@ -34,12 +34,12 @@ export function Nav() {
   }, [loc.pathname])
   return (
     <header className={'nav' + (scrolled ? ' nav--solid' : '')}>
-      <Link to="/" className="wordmark" aria-label="Paviliun beranda">
+      <Link to="/" className="wordmark" aria-label="Autoverse ID beranda">
         <svg viewBox="0 0 40 24" aria-hidden="true">
           <path d="M2 22 20 3l18 19" fill="none" stroke="currentColor" strokeWidth="1.6" />
           <path d="M11 22h18" stroke="currentColor" strokeWidth="1.6" />
         </svg>
-        <span>Paviliun</span>
+        <span>Autoverse ID</span>
       </Link>
       <nav>
         <NavLink to="/" end>{t('nav.showroom')}</NavLink>
@@ -57,13 +57,13 @@ export function Footer() {
       <div className="footer__grid">
         <div>
           <div className="wordmark wordmark--lg">
-            <span>Paviliun</span>
+            <span>Autoverse ID</span>
           </div>
           <p>{t('footer.about')}</p>
         </div>
         <div>
           <h4>{t('footer.showroom')}</h4>
-          <Link to="/showroom/premium">Paviliun Premium</Link>
+          <Link to="/showroom/premium">Showroom Premium</Link>
           <Link to="/showroom/energi-baru">Energi Baru</Link>
           <Link to="/showroom/ice">Garasi Bensin</Link>
         </div>
@@ -78,7 +78,7 @@ export function Footer() {
       </div>
       <div className="cta-float"><CtaButton className="btn btn--lime btn--float" /></div>
       <small>
-        © {new Date().getFullYear()} Paviliun. {t('footer.note')}
+        © {new Date().getFullYear()} Autoverse ID. {t('footer.note')}
         {isDemo && ' · Mode demo (data tersimpan di browser ini).'}
       </small>
     </footer>

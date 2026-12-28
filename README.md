@@ -1,7 +1,7 @@
-# Paviliun — Showroom Online Semua Merek Mobil
+# Autoverse ID — Showroom Online Semua Merek Mobil
 
 Versi pertama. React 18 + Vite, animasi Framer Motion, CSS ditulis manual (tanpa framework), database Supabase.
-"Paviliun" adalah nama sementara, gampang diganti.
+Kunci penyimpanan browser masih memakai awalan lama `paviliun-` supaya data demo tidak hilang.
 
 ## Menjalankan di komputer
 

@@ -21,6 +21,13 @@
   .nav nav a { padding: 8px 9px; font-size: 0.86rem; }
   .wordmark span { font-size: 1.25rem; }
 }
+.nav .wordmark span { white-space: nowrap; }
+@media (max-width: 430px) {
+  .nav .wordmark svg { display: none; }
+  .nav .wordmark span { font-size: 1.05rem; }
+  .nav nav { gap: 0; }
+  .nav nav a { padding: 8px 7px; }
+}
 
 /* ---------- ruang showroom ---------- */
 .hall {

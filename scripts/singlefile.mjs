@@ -13,6 +13,6 @@ const head = html.match(/<head>([\s\S]*?)<\/head>/)[1]
   .replace(/<meta charset[^>]*>|<meta name="viewport"[^>]*>|<link rel="icon"[^>]*>/g, '')
   .replace(title, '')
 const body = html.match(/<body>([\s\S]*?)<\/body>/)[1]
-const out = `<title>Paviliun Showroom</title>\n${head}\n${body}`
+const out = `<title>Autoverse ID Showroom</title>\n${head}\n${body}`
 fs.writeFileSync('/tmp/claude-0/paviliun-preview.html', out)
 console.log('ok', (out.length / 1024).toFixed(0), 'KB')

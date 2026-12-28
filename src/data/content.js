@@ -47,7 +47,7 @@ export const CONTENT = [
     ['stage.empty', 'Teks bila brand belum punya model', 'Model brand ini segera hadir.'],
   ] },
   { group: 'Halaman artikel', items: [
-    ['articles.eyebrow', 'Teks kecil di atas judul', 'Jurnal Paviliun'],
+    ['articles.eyebrow', 'Teks kecil di atas judul', 'Jurnal Autoverse ID'],
     ['articles.title', 'Judul halaman', 'Bacaan sebelum tanda tangan SPK.'],
     ['articles.lede', 'Kalimat pembuka', 'Artikel baru tayang setiap hari pukul 08.00 dan 20.00 WIB.', true],
     ['articles.empty', 'Teks bila belum ada artikel', 'Belum ada artikel yang tayang untuk filter ini.'],

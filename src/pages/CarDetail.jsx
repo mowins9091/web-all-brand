@@ -106,7 +106,7 @@ export default function CarDetail() {
   const [tab, setTab] = useState('warna')
 
   useSeo({
-    title: car && brand ? `${brand.name} ${car.name}: Harga, Warna & Spesifikasi | Paviliun` : 'Paviliun',
+    title: car && brand ? `${brand.name} ${car.name}: Harga, Warna & Spesifikasi | Autoverse ID` : 'Autoverse ID',
     description: car && brand ? `${brand.name} ${car.name}${car.price_from ? ` mulai ${rupiah(car.price_from)}` : ''}. ${car.tagline} Lihat pilihan warna, interior, spesifikasi, lalu minta penawaran.` : '',
     jsonLd: car && brand && {
       '@context': 'https://schema.org',

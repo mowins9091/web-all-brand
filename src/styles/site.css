@@ -15,16 +15,14 @@
 .nav nav a:hover { color: var(--ink); }
 .nav nav a.active { color: var(--ink); background: rgba(236, 230, 218, 0.08); }
 .wordmark { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 400 1.5rem/1 var(--serif); letter-spacing: 0.01em; }
-.wordmark svg { width: 30px; color: var(--brass); }
-.wordmark--lg { font-size: 2.2rem; margin-bottom: 10px; }
+.wordmark img { display: block; height: 46px; width: auto; }
+.wordmark--lg { margin-bottom: 10px; }
+.wordmark--lg img { height: 72px; }
 @media (max-width: 560px) {
   .nav nav a { padding: 8px 9px; font-size: 0.86rem; }
-  .wordmark span { font-size: 1.25rem; }
 }
-.nav .wordmark span { white-space: nowrap; }
 @media (max-width: 430px) {
-  .nav .wordmark svg { display: none; }
-  .nav .wordmark span { font-size: 1.05rem; }
+  .nav .wordmark img { height: 36px; }
   .nav nav { gap: 0; }
   .nav nav a { padding: 8px 7px; }
 }

@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import { isDemo } from '../lib/db.js'
 import { ContactList, CtaButton } from './Contact.jsx'
 import { useContent } from '../lib/content.js'
+import { SITE_LOGO } from '../data/logos.js'
 
 export function Page({ children, className = '' }) {
   return (
@@ -35,11 +36,7 @@ export function Nav() {
   return (
     <header className={'nav' + (scrolled ? ' nav--solid' : '')}>
       <Link to="/" className="wordmark" aria-label="AutoverseCar beranda">
-        <svg viewBox="0 0 40 24" aria-hidden="true">
-          <path d="M2 22 20 3l18 19" fill="none" stroke="currentColor" strokeWidth="1.6" />
-          <path d="M11 22h18" stroke="currentColor" strokeWidth="1.6" />
-        </svg>
-        <span>AutoverseCar</span>
+        <img src={SITE_LOGO} alt="AutoverseCar" width="720" height="217" />
       </Link>
       <nav>
         <NavLink to="/" end>{t('nav.showroom')}</NavLink>
@@ -57,7 +54,7 @@ export function Footer() {
       <div className="footer__grid">
         <div>
           <div className="wordmark wordmark--lg">
-            <span>AutoverseCar</span>
+            <img src={SITE_LOGO} alt="AutoverseCar" width="720" height="217" loading="lazy" />
           </div>
           <p>{t('footer.about')}</p>
         </div>

@@ -1,5 +1,6 @@
 import { AnimatePresence, motion } from 'framer-motion'
 import { useEffect, useMemo, useState } from 'react'
+import { SITE_LOGO } from '../data/logos.js'
 import { Link, NavLink, Route, Routes, useLocation } from 'react-router-dom'
 import Crud from './Crud.jsx'
 import Agents from './Agents.jsx'
@@ -513,7 +514,7 @@ export default function Admin() {
   return (
     <div className="admin">
       <aside className="admin__side">
-        <a href={import.meta.env.BASE_URL} className="wordmark" title="Buka website"><span>AutoverseCar</span> <small className="muted">Admin</small></a>
+        <a href={import.meta.env.BASE_URL} className="wordmark" title="Buka website"><img src={SITE_LOGO} alt="AutoverseCar" width="720" height="217" /> <small className="muted">Admin</small></a>
         <nav>
           {NAV.map(([p, l]) => (
             <NavLink key={p} to={p ? `/admin/${p}` : '/admin'} end={p === ''}>

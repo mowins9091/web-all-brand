@@ -10,6 +10,7 @@ export const OFFICIAL_LOGO_PATHS = {
 // Logo ini DIKUNCI: selalu dipakai walaupun data brand di database/demo berubah, di-reset,
 // atau kolom logo_url diisi lewat admin/impor. Untuk mengganti, ganti file di public/logo.
 const L = (f) => `${import.meta.env.BASE_URL}logo/${f}`
+export const SITE_LOGO = L('autoversecar.webp')
 export const LOCKED_LOGOS = {
   denza: { src: L('denza.webp') },
   byd: { src: L('byd.svg'), wide: true },

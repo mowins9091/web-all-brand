@@ -3,7 +3,7 @@ import { useTable } from '../lib/hooks.js'
 // Kontak person dari Admin > Kontak & CTA.
 const wa = (n) => String(n || '').replace(/\D/g, '').replace(/^0/, '62')
 export const waLink = (c, carName) => {
-  const msg = (c.cta_message || 'Halo, saya mau tanya soal {mobil}.').replace('{mobil}', carName || 'mobil di Autoverse ID')
+  const msg = (c.cta_message || 'Halo, saya mau tanya soal {mobil}.').replace('{mobil}', carName || 'mobil di AutoverseCar')
   return `https://wa.me/${wa(c.whatsapp)}?text=${encodeURIComponent(msg)}`
 }
 

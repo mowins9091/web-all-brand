@@ -1,4 +1,4 @@
--- Skema database Autoverse ID untuk Supabase. Jalankan di SQL Editor, lalu jalankan seed.sql.
+-- Skema database AutoverseCar untuk Supabase. Jalankan di SQL Editor, lalu jalankan seed.sql.
 -- Semua id bertipe text supaya data contoh (mis. 'b-byd') dan UUID baru bisa hidup berdampingan.
 
 create table if not exists brands (

@@ -132,7 +132,7 @@ export default function Agents() {
         await upsert('social_posts', {
           platform,
           format,
-          caption: `${carBrand.name} ${car.name}, mulai ${rupiah(car.price_from)}. Warna favoritmu yang mana? Cek detailnya di Autoverse ID. #${carBrand.name.replace(/\s/g, '')} #${car.name.replace(/\s/g, '')} #mobilbaru #${car.powertrain === 'BEV' ? 'mobillistrik' : 'mobilindonesia'}`,
+          caption: `${carBrand.name} ${car.name}, mulai ${rupiah(car.price_from)}. Warna favoritmu yang mana? Cek detailnya di AutoverseCar. #${carBrand.name.replace(/\s/g, '')} #${car.name.replace(/\s/g, '')} #mobilbaru #${car.powertrain === 'BEV' ? 'mobillistrik' : 'mobilindonesia'}`,
           scheduled_at: new Date(base.getTime() + h * 3600e3).toISOString(),
           status: 'draf',
           article_id: art.id,

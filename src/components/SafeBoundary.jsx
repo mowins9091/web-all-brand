@@ -8,7 +8,7 @@ export default class SafeBoundary extends React.Component {
     return { error }
   }
   componentDidCatch(error) {
-    console.error('[Autoverse ID] render error', error)
+    console.error('[AutoverseCar] render error', error)
   }
   componentDidUpdate(prev) {
     if (prev.resetKey !== this.props.resetKey && this.state.error) this.setState({ error: null })

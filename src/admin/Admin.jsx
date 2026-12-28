@@ -502,7 +502,7 @@ export default function Admin() {
   const loc = useLocation()
   useEffect(() => {
     isSignedIn().then(setOk)
-    document.title = 'Admin · Autoverse ID'
+    document.title = 'Admin · AutoverseCar'
     let m = document.querySelector('meta[name="robots"]')
     if (!m) (m = document.createElement('meta')), (m.name = 'robots'), document.head.appendChild(m)
     m.content = 'noindex, nofollow'
@@ -513,7 +513,7 @@ export default function Admin() {
   return (
     <div className="admin">
       <aside className="admin__side">
-        <a href={import.meta.env.BASE_URL} className="wordmark" title="Buka website"><span>Autoverse ID</span> <small className="muted">Admin</small></a>
+        <a href={import.meta.env.BASE_URL} className="wordmark" title="Buka website"><span>AutoverseCar</span> <small className="muted">Admin</small></a>
         <nav>
           {NAV.map(([p, l]) => (
             <NavLink key={p} to={p ? `/admin/${p}` : '/admin'} end={p === ''}>

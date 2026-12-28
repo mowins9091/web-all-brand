@@ -21,7 +21,7 @@ export const rupiah = (n) =>
 
 export const rupiahFull = (n) => (n ? 'Rp ' + Number(n).toLocaleString('id-ID') : 'Hubungi dealer')
 
-const SITE = 'Autoverse ID'
+const SITE = 'AutoverseCar'
 export function useSeo({ title, description, jsonLd, canonical }) {
   useEffect(() => {
     document.title = title ? `${title}` : `${SITE} — Showroom Semua Merek Mobil`

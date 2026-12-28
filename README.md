@@ -1,4 +1,4 @@
-# Autoverse ID — Showroom Online Semua Merek Mobil
+# AutoverseCar — Showroom Online Semua Merek Mobil
 
 Versi pertama. React 18 + Vite, animasi Framer Motion, CSS ditulis manual (tanpa framework), database Supabase.
 Kunci penyimpanan browser masih memakai awalan lama `paviliun-` supaya data demo tidak hilang.

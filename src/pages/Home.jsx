@@ -42,12 +42,12 @@ export default function Home() {
   const lineup = routeBrand ? cars.filter((c) => c.published !== false && brands.some((b) => b.id === c.brand_id && key(b) === key(routeBrand))) : []
 
   useSeo({
-    title: 'Autoverse ID — Showroom Online Semua Merek Mobil Listrik, PHEV & Bensin',
+    title: 'AutoverseCar — Showroom Online Semua Merek Mobil Listrik, PHEV & Bensin',
     description: 'Lihat harga, warna, interior, dan spesifikasi mobil BYD, Denza, XPENG, ZEEKR, Geely, JAECOO, Hyundai, Toyota, Honda, dan Daihatsu dalam satu showroom online.',
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'AutoDealer',
-      name: 'Autoverse ID',
+      name: 'AutoverseCar',
       url: location.origin,
       brand: brands.map((b) => ({ '@type': 'Brand', name: b.name })),
     },

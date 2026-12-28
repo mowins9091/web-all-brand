@@ -15,7 +15,7 @@ export function ArticleList() {
   const live = rows.filter(isLive).filter((a) => !f || a.brands?.includes(f))
   const upcoming = rows.filter((a) => !isLive(a) && a.status !== 'draft' && new Date(a.publish_at) > new Date()).filter((a) => !f || a.brands?.includes(f)).sort((a, b) => (a.publish_at > b.publish_at ? 1 : -1)).slice(0, 6)
   useSeo({
-    title: 'Artikel Mobil: Harga, Perbandingan & Tips Beli | Autoverse ID',
+    title: 'Artikel Mobil: Harga, Perbandingan & Tips Beli | AutoverseCar',
     description: 'Ulasan, perbandingan, dan panduan membeli mobil listrik, PHEV, dan bensin di Indonesia. Ditulis untuk membantu kamu memilih sebelum ke dealer.',
   })
   const brandSlugs = [...new Map(brands.filter((b) => b.visible !== false).map((b) => [b.logo_key || b.slug, b])).values()]
@@ -82,7 +82,7 @@ export function ArticlePage() {
   const live = a && isLive(a)
   const faq = a?.faq || []
   useSeo({
-    title: live ? a.meta_title || `${a.title} | Autoverse ID` : 'Artikel | Autoverse ID',
+    title: live ? a.meta_title || `${a.title} | AutoverseCar` : 'Artikel | AutoverseCar',
     description: live ? a.meta_description || a.excerpt : '',
     jsonLd: live && [
       {
@@ -92,7 +92,7 @@ export function ArticlePage() {
         description: a.meta_description || a.excerpt,
         datePublished: a.publish_at,
         dateModified: a.updated_at || a.publish_at,
-        author: { '@type': 'Organization', name: a.author || 'Autoverse ID' },
+        author: { '@type': 'Organization', name: a.author || 'AutoverseCar' },
         image: a.cover_url || undefined,
         keywords: a.keywords?.join(', '),
       },
@@ -120,7 +120,7 @@ export function ArticlePage() {
         <Link to="/artikel" className="muted">← Artikel</Link>
         <h1 className="display">{a.title}</h1>
         <p className="lede">{a.excerpt}</p>
-        <p className="muted small">{a.author && !a.author.startsWith('[') ? a.author : 'Redaksi Autoverse ID'} · {fmtDate(a.publish_at)}{a.category && ` · ${a.category}`}</p>
+        <p className="muted small">{a.author && !a.author.startsWith('[') ? a.author : 'Redaksi AutoverseCar'} · {fmtDate(a.publish_at)}{a.category && ` · ${a.category}`}</p>
       </header>
       {a.cover_url && <img className="article__cover" src={a.cover_url} alt={a.title} />}
       <div className="article__layout">
